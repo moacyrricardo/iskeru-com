@@ -491,9 +491,12 @@ T = {
             "<strong>Custom development</strong> — complete solutions end to end, with a focus on <strong>AI services</strong> and integrations.",
         ],
         "help_cta": "Want to talk about a project? ",
-        "press_title": "In the press",
-        "press_intro": "Full name: <strong>Moacyr Ricardo Pereira Neto</strong>. Older sources — from my QuintoAndar years — credit me as <strong>Moacyr Pereira</strong>; more recent ones as <strong>Moacyr Ricardo</strong>. Same person.",
-        "press_cited": "Cited as",
+        "press_title": "Press & talks",
+        "press_intro": "At QuintoAndar I went by Moacyr Pereira, so that’s the name you’ll find in the book and talks from those years. Today I go by Moacyr Ricardo.",
+        "press_cited": "as",
+        "press_read": {"NewsArticle": "Read the article", "Book": "About the book", "VideoObject": "Watch the talk"},
+        "footer_owner": "Moacyr Ricardo Pereira Neto",
+        "privacy_owner": "iskeru.com is run by Moacyr Ricardo Pereira Neto.",
         "find_title": "Where to find me",
         "headline": "Principal Engineer · Fractional CTO & Advisor · Founding team, ex-QuintoAndar",
         "open_chip": "Open to advisory & collaboration",
@@ -621,9 +624,12 @@ T = {
             "<strong>Desenvolvimento sob medida</strong> — soluções completas de ponta a ponta, com foco em <strong>serviços de IA</strong> e integrações.",
         ],
         "help_cta": "Quer conversar sobre um projeto? ",
-        "press_title": "Na mídia",
-        "press_intro": "Nome completo: <strong>Moacyr Ricardo Pereira Neto</strong>. Fontes mais antigas — da época do QuintoAndar — me citam como <strong>Moacyr Pereira</strong>; as mais recentes, como <strong>Moacyr Ricardo</strong>. É a mesma pessoa.",
-        "press_cited": "Citado como",
+        "press_title": "Imprensa e palestras",
+        "press_intro": "No QuintoAndar eu era o Moacyr Pereira, e é assim que apareço no livro e nas palestras daquela época. Hoje uso Moacyr Ricardo.",
+        "press_cited": "como",
+        "press_read": {"NewsArticle": "Ler a matéria", "Book": "Sobre o livro", "VideoObject": "Assistir"},
+        "footer_owner": "Moacyr Ricardo Pereira Neto",
+        "privacy_owner": "O iskeru.com é mantido por Moacyr Ricardo Pereira Neto.",
         "find_title": "Onde me encontrar",
         "headline": "Principal Engineer · CTO Fracional & Advisor · Time fundador, ex-QuintoAndar",
         "open_chip": "Aberto a advisory e colaborações",
@@ -730,7 +736,6 @@ ICONS = {
     "download": ("line", '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>'),
     "mail": ("line", '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/>'),
     "cpu": ("line", '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2"/><path d="M15 2v2"/><path d="M9 20v2"/><path d="M15 20v2"/><path d="M2 9h2"/><path d="M2 15h2"/><path d="M20 9h2"/><path d="M20 15h2"/>'),
-    "book-open": ("line", '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'),
     "mic": ("line", '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/>'),
     "plug": ("line", '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>'),
     "filter": ("line", '<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>'),
@@ -769,34 +774,39 @@ KNOWS_ABOUT = {
            "Liderança de engenharia", "Fintech", "Sistemas de pagamento", "Pix"],
 }
 
-# Third-party mentions shown on /about/ ("In the press") and emitted as Person.subjectOf.
-# `cited_as` is the name form the source uses — older sources say "Moacyr Pereira".
+# Third-party mentions shown on /about/ ("Press & talks") and emitted as Person.subjectOf.
+# `cited_as` is the name the source uses (QuintoAndar-era sources say "Moacyr Pereira").
+# `quote` is verbatim from the source (always pt-BR); `quote_en` translates it for the EN
+# page. Items without a verified quote show `blurb` instead. A logo is used when
+# assets/press/<slug>.{svg,png,webp,jpg} exists; otherwise the outlet name is set as text.
 PRESS = [
-    {"type": "NewsArticle", "icon": "file-text", "date": "2026-10-21",
-     "title": "IAs made in Brazil", "url": "https://mittechreview.com.br/ias-made-in-brazil/",
-     "source": "MIT Technology Review Brasil", "author": "Bibiana Maia da Silva",
-     "publisher": "MIT Technology Review Brasil",
+    {"slug": "mit-tech-review", "type": "NewsArticle", "date": "2026-10-21",
+     "outlet": "MIT Technology Review Brasil", "title": "IAs made in Brazil",
+     "url": "https://mittechreview.com.br/ias-made-in-brazil/",
+     "author": "Bibiana Maia da Silva", "publisher": "MIT Technology Review Brasil",
      "cited_as": "Moacyr Ricardo",
-     "note": {"en": "CTO, formerly at QuintoAndar",
-              "pt": "CTO, “que passou pelo QuintoAndar”"}},
-    {"type": "NewsArticle", "icon": "file-text", "date": "2026-06",
+     "quote": "A dupla também trouxe o CTO Moacyr Ricardo que passou pelo QuintoAndar.",
+     "quote_en": "The duo also brought in CTO Moacyr Ricardo, who came from QuintoAndar."},
+    {"slug": "pipeline-valor", "type": "NewsArticle", "date": "2026-06",
+     "outlet": "Pipeline · Valor Econômico",
      "title": "Strattum atrai OneVC e Maya para preparar empresas para a era da IA",
      "url": "https://pipelinevalor.globo.com/startups/noticia/strattum-atrai-onevc-e-maya-para-preparar-empresas-para-a-era-da-ia.ghtml",
-     "source": "Pipeline (Valor Econômico)", "publisher": "Pipeline (Valor Econômico)",
-     "cited_as": "Moacyr Ricardo",
-     "note": {"en": "on Strattum’s pre-seed round", "pt": "sobre a rodada pre-seed da Strattum"}},
-    {"type": "Book", "icon": "book-open", "date": "2020-09-28",
-     "title": "Da ideia ao bilhão",
+     "publisher": "Pipeline (Valor Econômico)", "cited_as": "Moacyr Ricardo",
+     "blurb": {"en": "Coverage of Strattum’s US$3.2M pre-seed round, co-led by OneVC and Maya Capital.",
+               "pt": "A rodada pre-seed de US$ 3,2 milhões da Strattum, liderada pela OneVC e pela Maya Capital."}},
+    {"slug": "da-ideia-ao-bilhao", "type": "Book", "date": "2020-09-28",
+     "outlet": "Portfolio-Penguin", "title": "Da ideia ao bilhão",
      "url": "https://www.companhiadasletras.com.br/9788582851135-da-ideia-ao-bilhao-4855/p",
-     "source": "Daniel Bergamasco · Portfolio-Penguin", "author": "Daniel Bergamasco",
-     "publisher": "Portfolio-Penguin", "cited_as": "Moacyr Pereira",
-     "note": {"en": "p. 30, head of engineering at QuintoAndar",
-              "pt": "p. 30, como head de engenharia no QuintoAndar"}},
-    {"type": "VideoObject", "icon": "mic", "date": "2020",
-     "title": "SECOMP 2020 — Abertura", "url": "https://www.youtube.com/watch?v=fHXR0CGqRpw",
-     "source": "SECOMP Unicamp", "cited_as": "Moacyr Pereira",
-     "note": {"en": "opening-session speaker, Unicamp’s computing week",
-              "pt": "palestrante na abertura da Semana da Computação da Unicamp"}},
+     "author": "Daniel Bergamasco", "publisher": "Portfolio-Penguin",
+     "cited_as": "Moacyr Pereira", "locator": "p. 30",
+     "quote": "Moacyr Pereira (head de engenharia no QuintoAndar)",
+     "quote_en": "Moacyr Pereira (head of engineering at QuintoAndar)",
+     "byline": "Daniel Bergamasco"},
+    {"slug": "secomp-unicamp", "type": "VideoObject", "date": "2020",
+     "outlet": "SECOMP Unicamp", "title": "SECOMP 2020 — Abertura",
+     "url": "https://www.youtube.com/watch?v=fHXR0CGqRpw", "cited_as": "Moacyr Pereira",
+     "blurb": {"en": "Opening session of Unicamp’s Computing Week, a student-run event.",
+               "pt": "Abertura da Semana da Computação da Unicamp, organizada pelos alunos."}},
 ]
 
 PERSON_ID = SITE + "/about/#person"
@@ -1065,7 +1075,7 @@ def footer(lang):
         <a href="{home}#contact">{nav['contact']}</a>
         <a href="{ROUTES['privacy'][lang]}">{nav['privacy']}</a>
       </nav>
-      <p class="footer-copy">&copy; <span id="year">2026</span> iskeru</p>
+      <p class="footer-copy">&copy; <span id="year">2026</span> iskeru · {T[lang]['footer_owner']}</p>
     </div>
   </footer>
 
@@ -1303,14 +1313,34 @@ def lead_item(x, lang):
     return f'          <li>{icon(x["icon"], "feat-ic")}<span>{x[lang]}</span></li>'
 
 
+def press_logo(x):
+    """The outlet's logo if one was dropped in assets/press/, else its name as a wordmark."""
+    for ext in ("svg", "png", "webp", "jpg"):
+        if os.path.exists(os.path.join(ROOT, "assets", "press", f"{x['slug']}.{ext}")):
+            return (f'<img class="press-logo" src="/assets/press/{x["slug"]}.{ext}" '
+                    f'alt="{html.escape(x["outlet"])}" loading="lazy" />')
+    return f'<span class="press-wordmark">{html.escape(x["outlet"])}</span>'
+
+
 def press_item(x, lang):
-    """One "In the press" row: source, linked title, year, and the name it cites."""
+    """One press/talk card: outlet logo, the verbatim quote (or a blurb), and the source."""
     t = T[lang]
-    title = html.escape(x["title"])
-    return (f'          <li>{icon(x["icon"], "feat-ic")}<span>'
-            f'<a href="{html.escape(x["url"])}" target="_blank" rel="noopener">{title}</a>'
-            f' — {html.escape(x["source"])}, {x["date"][:4]}. '
-            f'{t["press_cited"]} “{x["cited_as"]}”: {x["note"][lang]}.</span></li>')
+    if x.get("quote"):
+        body = f'<blockquote lang="pt-BR">“{html.escape(x["quote"])}”</blockquote>'
+        if lang == "en":
+            body += f'\n            <p class="press-tr">{html.escape(x["quote_en"])}</p>'
+    else:
+        body = f'<p class="press-blurb">{html.escape(x["blurb"][lang])}</p>'
+    meta = [f'<cite>{html.escape(x["title"])}</cite>']
+    if x.get("byline"):
+        meta.append(html.escape(x["byline"]))
+    meta.append(x["date"][:4] + (f', {x["locator"]}' if x.get("locator") else ""))
+    return f"""          <article class="press-card">
+            <div class="press-head">{press_logo(x)}</div>
+            {body}
+            <p class="press-meta">{" · ".join(meta)}</p>
+            <a class="card-link" href="{html.escape(x['url'])}" target="_blank" rel="noopener"><span>{t['press_read'][x['type']]}</span>{icon('arrow-right')}</a>
+          </article>"""
 
 
 def render_about(lang):
@@ -1329,7 +1359,7 @@ def render_about(lang):
     <section class="hero">
       <div class="container">
         <div class="profile-hero">
-          <img class="avatar" src="/assets/moacyr.jpg" width="120" height="120" alt="Moacyr Ricardo" />
+          <img class="avatar" src="/assets/moacyr.jpg" width="120" height="120" alt="Moacyr Ricardo Pereira Neto" />
           <div class="profile-intro">
             <p class="eyebrow">{t['about_eyebrow']}</p>
             <h1>Moacyr Ricardo</h1>
@@ -1399,12 +1429,12 @@ def render_about(lang):
     </section>
 
     <section class="section section-alt" id="press">
-      <div class="container narrow">
+      <div class="container">
         <h2 class="section-title">{t['press_title']}</h2>
         <p class="section-sub">{t['press_intro']}</p>
-        <ul class="links-list links-list-icons">
+        <div class="press-grid">
 {press}
-        </ul>
+        </div>
       </div>
     </section>
 
@@ -1554,7 +1584,7 @@ def render_privacy(lang):
         <h2 class="section-title" style="margin-top:48px;">{t['privacy_withdraw_title']}</h2>
         <p>{t['privacy_withdraw_p']}</p>
 
-        <p style="margin-top:32px;">{t['privacy_contact_pre']}<a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+        <p style="margin-top:32px;">{t['privacy_owner']} {t['privacy_contact_pre']}<a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
       </div>
     </section>
   </main>

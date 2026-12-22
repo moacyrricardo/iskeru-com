@@ -1,4 +1,4 @@
-"""Regression tests for spec 010 — name disambiguation + "In the press" on /about/.
+"""Regression tests for spec 010 — name disambiguation + "Press & talks" on /about/.
 
 The site brands the person as "Moacyr Ricardo", but older third-party sources cite
 "Moacyr Pereira". The about page must state the full name, list the mentions, and
@@ -48,11 +48,24 @@ class NameDisambiguationTest(unittest.TestCase):
             for name in ("Moacyr Ricardo Pereira Neto", "Moacyr Pereira", "Moacyr Ricardo"):
                 self.assertIn(name, page)
 
-    def test_every_mention_is_linked_with_its_cited_name(self):
-        for page in (self.en, self.pt):
+    def test_every_mention_is_linked_with_quote_or_blurb(self):
+        for lang, page in (("en", self.en), ("pt", self.pt)):
             for x in build.PRESS:
                 self.assertIn(f'href="{x["url"]}"', page)
-                self.assertIn(f'“{x["cited_as"]}”', page)
+                if x.get("quote"):
+                    self.assertIn(f'“{x["quote"]}”', page)  # verbatim, both languages
+                else:
+                    self.assertIn(x["blurb"][lang], page)
+
+    def test_full_name_appears_in_footer_and_privacy(self):
+        self.assertIn("iskeru · Moacyr Ricardo Pereira Neto", self.home)
+        for path in (("privacy", "index.html"), ("pt", "privacidade", "index.html")):
+            with open(os.path.join(build.DIST, *path), encoding="utf-8") as f:
+                self.assertIn("Moacyr Ricardo Pereira Neto.", f.read())
+
+    def test_logo_falls_back_to_wordmark(self):
+        x = dict(build.PRESS[0], slug="no-such-logo")
+        self.assertIn('class="press-wordmark"', build.press_logo(x))
 
     def test_person_ld_has_aliases_everywhere(self):
         for page in (self.en, self.pt, self.home):
