@@ -2029,6 +2029,70 @@ def render_sitemap():
             + "\n".join(urls) + "\n</urlset>\n")
 
 
+# ----------------------------------------------------------------------------
+# llms.txt (llmstxt.org) — a plain-Markdown map of the site for AI tools.
+# Generated from the same data as the pages so it can't drift; English, with
+# the Portuguese URL alongside each page.
+# ----------------------------------------------------------------------------
+def plain(text):
+    """Strip tags and entities from a site string for plain-text output."""
+    # Non-breaking hyphens (NBHY) keep names intact on the page; plain text wants "-".
+    return html.unescape(re.sub(r"<[^>]+>", "", text)).replace("\u2011", "-").strip()
+
+
+def render_llms_txt():
+    t = T["en"]
+    pages = [("home", "Home", t["home_desc"]),
+             ("about", "About Moacyr Ricardo", t["about_desc"]),
+             ("fractional_cto", "Fractional CTO", t["fcto_desc"]),
+             ("custom_dev", "Custom development", t["cdev_desc"]),
+             ("products", "Products", t["products_page_desc"]),
+             ("posts", "Posts", "Articles on AI-assisted engineering and the products.")]
+    alt = " and ".join(f'"{n}"' for n in PERSON_ALT_NAMES[1:])
+    out = [
+        "# Moacyr Ricardo — iskeru",
+        "",
+        f"> {PERSON_NAME} ({PERSON_FULL_NAME}) is a Principal Engineer, fractional CTO and "
+        "advisor in Brazil, on QuintoAndar's founding engineering team and later its head of "
+        "engineering. iskeru is where he builds his own products, with a focus on AI services.",
+        "",
+        f"Names: he goes by {PERSON_NAME}. Sources from his QuintoAndar years use the surname "
+        f"instead — {alt} — and refer to the same person. The site is bilingual: English at /, "
+        "Brazilian Portuguese under /pt/.",
+        "",
+        "## Pages",
+        "",
+    ]
+    for key, name, desc in pages:
+        out.append(f"- [{name}]({SITE}{ROUTES[key]['en']}): {plain(desc)} "
+                   f"(PT: {SITE}{ROUTES[key]['pt']})")
+    out += ["", "## Press & talks", ""]
+    for x in PRESS:
+        what = plain(x["quote_en"]) if x.get("quote_en") else plain(x["blurb"]["en"])
+        loc = f", {x['locator']}" if x.get("locator") else ""
+        src = x.get("byline") if x["outlet"] == x["title"] else x["outlet"]
+        out.append(f"- [{x['title']}]({x['url']}): {src}, {x['date'][:4]}{loc}. "
+                   f"Cited as \"{x['cited_as']}\". {what}")
+    out += ["", "## Products", ""]
+    for pr in PRODUCTS:
+        url = pr.get("link") or pr.get("cta_href", "")
+        if not url or url.startswith("mailto:"):
+            url = SITE + ROUTES["products"]["en"] + "#" + pr["slug"]
+        status = {"live": "live", "soon": "coming soon", "oss": "open source"}[pr["status"]]
+        out.append(f"- [{plain(pr['name'])}]({url}): {plain(pr['en']['short'])} ({status})")
+    out += ["", "## Posts", ""]
+    for post in POSTS:
+        m = post["langs"]["en"]["meta"]
+        out.append(f"- [{m['title']}]({SITE}{ROUTES[post['key']]['en']}): {plain(m.get('summary', ''))} "
+                   f"({post['date']}; PT: {SITE}{ROUTES[post['key']]['pt']})")
+    out += ["", "## Open source", ""]
+    for g in GITHUB_PROJECTS:
+        out.append(f"- [{g['name']}]({g['url']}): {plain(g['en'])}")
+    out += ["", "## Contact", "",
+            f"- Email: {EMAIL}", f"- LinkedIn: {LINKEDIN}", f"- GitHub: {GITHUB}", ""]
+    return "\n".join(out)
+
+
 def clean():
     """Wipe and recreate dist/ so every build is reproducible (no stragglers)."""
     shutil.rmtree(DIST, ignore_errors=True)
@@ -2075,6 +2139,7 @@ def main():
     # Single bilingual 404 at the web root (no lang loop, no /pt/ variant).
     write(os.path.join(DIST, "404.html"), render_notfound())
     write(os.path.join(DIST, "sitemap.xml"), render_sitemap())
+    write(os.path.join(DIST, "llms.txt"), render_llms_txt())
     copy_static()
     copy_post_media()
     seo_selfcheck()
