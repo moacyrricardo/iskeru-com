@@ -1,4 +1,4 @@
-# 010 — Name disambiguation + "In the press" on /about/
+# 010 — Name disambiguation + "Press & talks" on /about/
 
 > Status: **done**
 > Branch: `moacyrricardo/spec-010-name-disambiguation-press` · No Linear ticket.
@@ -15,11 +15,15 @@ possibly different people because nothing on the site connected them. Full name:
 ## Decision
 
 1. **Keep "Moacyr Ricardo" as the primary name** everywhere (brand, domain, handles).
-2. **Visible statement on /about/** (EN + PT): a new "In the press" / "Na mídia" section whose
-   intro gives the full name and says older sources use "Moacyr Pereira" and newer ones
-   "Moacyr Ricardo".
-3. **Linked mentions**, newest first, each with source, year, and the name form it cites
-   (`PRESS` in `build.py`):
+2. **Mention it naturally, not as SEO bait.** The full name appears where it belongs: the
+   site footer (`© iskeru · Moacyr Ricardo Pereira Neto`), the privacy page (who runs the
+   site) and the profile photo's alt text. On /about/, a "Press & talks" / "Imprensa e
+   palestras" section opens with one first-person line: at QuintoAndar I went by Moacyr
+   Pereira, today Moacyr Ricardo.
+3. **Press cards**, newest first (`PRESS` in `build.py`). Each card shows the outlet logo
+   (`assets/press/<slug>.{svg,png,webp,jpg}` when present, otherwise the outlet name as a
+   wordmark), the verbatim pt-BR quote where verified (the EN page adds a translation) or
+   a short blurb, and the title, year and a link:
    - MIT Technology Review Brasil, "IAs made in Brazil" (2026-10-21), as "Moacyr Ricardo".
    - Pipeline (Valor Econômico), Strattum pre-seed (2026-06), as "Moacyr Ricardo".
    - *Da ideia ao bilhão*, p. 30 (2020-09-28), as "Moacyr Pereira".
@@ -36,7 +40,12 @@ possibly different people because nothing on the site connected them. Full name:
 
 ## Implementation notes
 
-- Built as decided. Tests: `tests/test_name_disambiguation.py`.
+- Built as decided. The first pass used a plain list with a "Full name … Same person."
+  intro; the owner found it machine-like, so it was reworked into cards with a natural
+  intro and the full name placed in the footer and privacy page.
+- **Logos not yet added:** fetching them from the outlets' sites was blocked in the
+  build session. Drop files named by `slug` into `assets/press/` and they replace the
+  wordmarks with no code change. Tests: `tests/test_name_disambiguation.py`.
 - Verified against the sources: the MIT TR quote ("o CTO Moacyr Ricardo que passou pelo
   QuintoAndar") and the book's metadata (publisher page). **Not machine-verified:**
   Pipeline Valor refuses automated fetches. The headline comes from the URL, and the date
