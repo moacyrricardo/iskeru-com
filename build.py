@@ -777,8 +777,8 @@ KNOWS_ABOUT = {
 # Third-party mentions shown on /about/ ("Press & talks") and emitted as Person.subjectOf.
 # `cited_as` is the name the source uses (QuintoAndar-era sources use the surname:
 # "Moacyr Pereira Neto" in the book, "Moacyr Pereira" at SECOMP).
-# `quote` is verbatim from the source (always pt-BR); `quote_en` translates it for the EN
-# page. Items without a verified quote show `blurb` instead. A logo is used when
+# `quote` is verbatim from the source (always pt-BR), except for [bracketed] editorial
+# insertions; `quote_en` translates it for the EN page. Both are trusted HTML (links allowed). Items without a verified quote show `blurb` instead. A logo is used when
 # assets/press/<slug>.{svg,png,webp,jpg} exists; otherwise the outlet name is set as text.
 PRESS = [
     {"slug": "mit-tech-review", "type": "NewsArticle", "date": "2026-10-21",
@@ -786,8 +786,10 @@ PRESS = [
      "url": "https://mittechreview.com.br/ias-made-in-brazil/",
      "author": "Bibiana Maia da Silva", "publisher": "MIT Technology Review Brasil",
      "cited_as": "Moacyr Ricardo",
-     "quote": "A dupla também trouxe o CTO Moacyr Ricardo que passou pelo QuintoAndar.",
-     "quote_en": "The duo also brought in CTO Moacyr Ricardo, who came from QuintoAndar."},
+     "quote": "A dupla [Gabriela e Mariana, da <a href=\"https://liatax.com.br\" target=\"_blank\" rel=\"noopener\">liatax.com.br</a>] também trouxe o CTO "
+              "Moacyr Ricardo que passou pelo QuintoAndar.",
+     "quote_en": "The duo [Gabriela and Mariana, of <a href=\"https://liatax.com.br\" target=\"_blank\" rel=\"noopener\">liatax.com.br</a>] also brought in "
+                 "CTO Moacyr Ricardo, who came from QuintoAndar."},
     {"slug": "pipeline-valor", "type": "NewsArticle", "date": "2026-06",
      "outlet": "Pipeline · Valor Econômico",
      "title": "Strattum atrai OneVC e Maya para preparar empresas para a era da IA",
@@ -1331,9 +1333,9 @@ def press_item(x, lang):
     """One press/talk card: outlet logo, the verbatim quote (or a blurb), and the source."""
     t = T[lang]
     if x.get("quote"):
-        body = f'<blockquote lang="pt-BR">“{html.escape(x["quote"])}”</blockquote>'
+        body = f'<blockquote lang="pt-BR">“{x["quote"]}”</blockquote>'
         if lang == "en":
-            body += f'\n            <p class="press-tr">{html.escape(x["quote_en"])}</p>'
+            body += f'\n            <p class="press-tr">{x["quote_en"]}</p>'
     else:
         body = f'<p class="press-blurb">{html.escape(x["blurb"][lang])}</p>'
     # The title is already the card's heading when it names the work itself (the book).
