@@ -795,13 +795,13 @@ PRESS = [
      "blurb": {"en": "Coverage of Strattum’s US$3.2M pre-seed round, co-led by OneVC and Maya Capital.",
                "pt": "A rodada pre-seed de US$ 3,2 milhões da Strattum, liderada pela OneVC e pela Maya Capital."}},
     {"slug": "da-ideia-ao-bilhao", "type": "Book", "date": "2020-09-28",
-     "outlet": "Portfolio-Penguin", "title": "Da ideia ao bilhão",
+     "outlet": "Da ideia ao bilhão", "title": "Da ideia ao bilhão",
      "url": "https://www.companhiadasletras.com.br/9788582851135-da-ideia-ao-bilhao-4855/p",
      "author": "Daniel Bergamasco", "publisher": "Portfolio-Penguin",
      "cited_as": "Moacyr Pereira", "locator": "p. 30",
      "quote": "Moacyr Pereira (head de engenharia no QuintoAndar)",
      "quote_en": "Moacyr Pereira (head of engineering at QuintoAndar)",
-     "byline": "Daniel Bergamasco"},
+     "byline": "Daniel Bergamasco · Portfolio-Penguin"},
     {"slug": "secomp-unicamp", "type": "VideoObject", "date": "2020",
      "outlet": "SECOMP Unicamp", "title": "SECOMP 2020 — Abertura",
      "url": "https://www.youtube.com/watch?v=fHXR0CGqRpw", "cited_as": "Moacyr Pereira",
@@ -1331,7 +1331,8 @@ def press_item(x, lang):
             body += f'\n            <p class="press-tr">{html.escape(x["quote_en"])}</p>'
     else:
         body = f'<p class="press-blurb">{html.escape(x["blurb"][lang])}</p>'
-    meta = [f'<cite>{html.escape(x["title"])}</cite>']
+    # The title is already the card's heading when it names the work itself (the book).
+    meta = [] if x["title"] == x["outlet"] else [f'<cite>{html.escape(x["title"])}</cite>']
     if x.get("byline"):
         meta.append(html.escape(x["byline"]))
     meta.append(x["date"][:4] + (f', {x["locator"]}' if x.get("locator") else ""))
