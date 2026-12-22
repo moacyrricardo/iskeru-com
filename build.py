@@ -42,7 +42,7 @@ PERSON_NAME = "Moacyr Ricardo"
 # Stated on /about/ and as Person.alternateName so readers and crawlers can tell the
 # names refer to one person.
 PERSON_FULL_NAME = "Moacyr Ricardo Pereira Neto"
-PERSON_ALT_NAMES = [PERSON_FULL_NAME, "Moacyr Pereira"]
+PERSON_ALT_NAMES = [PERSON_FULL_NAME, "Moacyr Pereira Neto", "Moacyr Pereira"]
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
@@ -492,7 +492,7 @@ T = {
         ],
         "help_cta": "Want to talk about a project? ",
         "press_title": "Press & talks",
-        "press_intro": "At QuintoAndar I went by Moacyr Pereira, so that’s the name you’ll find in the book and talks from those years. Today I go by Moacyr Ricardo.",
+        "press_intro": "At QuintoAndar I went by my surname — Moacyr Pereira, or Pereira Neto — so that’s the name you’ll find in the book and talks from those years. Today I go by Moacyr Ricardo.",
         "press_cited": "as",
         "press_read": {"NewsArticle": "Read the article", "Book": "About the book", "VideoObject": "Watch the talk"},
         "footer_owner": "Moacyr Ricardo Pereira Neto",
@@ -625,7 +625,7 @@ T = {
         ],
         "help_cta": "Quer conversar sobre um projeto? ",
         "press_title": "Imprensa e palestras",
-        "press_intro": "No QuintoAndar eu era o Moacyr Pereira, e é assim que apareço no livro e nas palestras daquela época. Hoje uso Moacyr Ricardo.",
+        "press_intro": "No QuintoAndar eu usava o sobrenome — Moacyr Pereira, ou Pereira Neto —, e é assim que apareço no livro e nas palestras daquela época. Hoje uso Moacyr Ricardo.",
         "press_cited": "como",
         "press_read": {"NewsArticle": "Ler a matéria", "Book": "Sobre o livro", "VideoObject": "Assistir"},
         "footer_owner": "Moacyr Ricardo Pereira Neto",
@@ -775,7 +775,8 @@ KNOWS_ABOUT = {
 }
 
 # Third-party mentions shown on /about/ ("Press & talks") and emitted as Person.subjectOf.
-# `cited_as` is the name the source uses (QuintoAndar-era sources say "Moacyr Pereira").
+# `cited_as` is the name the source uses (QuintoAndar-era sources use the surname:
+# "Moacyr Pereira Neto" in the book, "Moacyr Pereira" at SECOMP).
 # `quote` is verbatim from the source (always pt-BR); `quote_en` translates it for the EN
 # page. Items without a verified quote show `blurb` instead. A logo is used when
 # assets/press/<slug>.{svg,png,webp,jpg} exists; otherwise the outlet name is set as text.
@@ -798,9 +799,13 @@ PRESS = [
      "outlet": "Da ideia ao bilhão", "title": "Da ideia ao bilhão",
      "url": "https://www.companhiadasletras.com.br/9788582851135-da-ideia-ao-bilhao-4855/p",
      "author": "Daniel Bergamasco", "publisher": "Portfolio-Penguin",
-     "cited_as": "Moacyr Pereira", "locator": "p. 30",
-     "quote": "Moacyr Pereira (head de engenharia no QuintoAndar)",
-     "quote_en": "Moacyr Pereira (head of engineering at QuintoAndar)",
+     "cited_as": "Moacyr Pereira Neto", "locator": "p. 30",
+     "quote": "…alguns jovens talentosos, como Moacyr Pereira Neto, aluno da Unicamp, que entrou "
+              "na função de desenvolvedor. […] Anos depois, nos tempos de fartura, Moacyr virou "
+              "head de engenharia, acima de mais de 140 profissionais.",
+     "quote_en": "…a few talented young people, like Moacyr Pereira Neto, a Unicamp student who "
+                 "joined as a developer. […] Years later, in the boom years, Moacyr became head "
+                 "of engineering, over more than 140 people.",
      "byline": "Daniel Bergamasco · Portfolio-Penguin"},
     {"slug": "secomp-unicamp", "type": "VideoObject", "date": "2020",
      "outlet": "SECOMP Unicamp", "title": "SECOMP 2020 — Abertura",

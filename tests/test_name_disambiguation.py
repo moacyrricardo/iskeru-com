@@ -72,6 +72,7 @@ class NameDisambiguationTest(unittest.TestCase):
             p = person(page)
             self.assertEqual(p["name"], "Moacyr Ricardo")
             self.assertIn("Moacyr Pereira", p["alternateName"])
+            self.assertIn("Moacyr Pereira Neto", p["alternateName"])
             self.assertIn("Moacyr Ricardo Pereira Neto", p["alternateName"])
             self.assertEqual(p["familyName"], "Pereira Neto")
 
@@ -83,7 +84,8 @@ class NameDisambiguationTest(unittest.TestCase):
 
     def test_book_cites_page_30(self):
         book = next(x for x in build.PRESS if x["type"] == "Book")
-        self.assertEqual(book["cited_as"], "Moacyr Pereira")
+        self.assertEqual(book["cited_as"], "Moacyr Pereira Neto")
+        self.assertIn("Moacyr Pereira Neto, aluno da Unicamp", book["quote"])
         self.assertIn("p. 30", self.en)
         self.assertIn("p. 30", self.pt)
 
