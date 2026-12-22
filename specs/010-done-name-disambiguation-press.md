@@ -42,6 +42,9 @@ possibly different people because nothing on the site connected them. Full name:
 
 - Put the full name, or "a.k.a. Moacyr Pereira", on the LinkedIn and GitHub profiles (`sameAs`)
   so all three sources agree.
+- Add `charset utf-8;` to the nginx `server` block. Without it `/llms.txt` is served as bare
+  `text/plain`, and browsers show the em dash as `â€”` and break the accents. Check with
+  `curl -sI https://iskeru.com/llms.txt`, which should report `text/plain; charset=utf-8`.
 
 ## Implementation notes
 
