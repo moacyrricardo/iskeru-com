@@ -38,6 +38,11 @@ def _asset_version(rel):
 STYLES_HREF = "/assets/styles.css?v=" + _asset_version("assets/styles.css")
 NBHY = "&#8209;"  # non-breaking hyphen, for "lineu-ai"
 PERSON_NAME = "Moacyr Ricardo"
+# Full legal name and the short form used in older third-party sources (book, talks).
+# Stated on /about/ and as Person.alternateName so readers and crawlers can tell the
+# names refer to one person.
+PERSON_FULL_NAME = "Moacyr Ricardo Pereira Neto"
+PERSON_ALT_NAMES = [PERSON_FULL_NAME, "Moacyr Pereira"]
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
@@ -486,6 +491,9 @@ T = {
             "<strong>Custom development</strong> — complete solutions end to end, with a focus on <strong>AI services</strong> and integrations.",
         ],
         "help_cta": "Want to talk about a project? ",
+        "press_title": "In the press",
+        "press_intro": "Full name: <strong>Moacyr Ricardo Pereira Neto</strong>. Older sources — from my QuintoAndar years — credit me as <strong>Moacyr Pereira</strong>; more recent ones as <strong>Moacyr Ricardo</strong>. Same person.",
+        "press_cited": "Cited as",
         "find_title": "Where to find me",
         "headline": "Principal Engineer · Fractional CTO & Advisor · Founding team, ex-QuintoAndar",
         "open_chip": "Open to advisory & collaboration",
@@ -613,6 +621,9 @@ T = {
             "<strong>Desenvolvimento sob medida</strong> — soluções completas de ponta a ponta, com foco em <strong>serviços de IA</strong> e integrações.",
         ],
         "help_cta": "Quer conversar sobre um projeto? ",
+        "press_title": "Na mídia",
+        "press_intro": "Nome completo: <strong>Moacyr Ricardo Pereira Neto</strong>. Fontes mais antigas — da época do QuintoAndar — me citam como <strong>Moacyr Pereira</strong>; as mais recentes, como <strong>Moacyr Ricardo</strong>. É a mesma pessoa.",
+        "press_cited": "Citado como",
         "find_title": "Onde me encontrar",
         "headline": "Principal Engineer · CTO Fracional & Advisor · Time fundador, ex-QuintoAndar",
         "open_chip": "Aberto a advisory e colaborações",
@@ -719,6 +730,7 @@ ICONS = {
     "download": ("line", '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>'),
     "mail": ("line", '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/>'),
     "cpu": ("line", '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2"/><path d="M15 2v2"/><path d="M9 20v2"/><path d="M15 20v2"/><path d="M2 9h2"/><path d="M2 15h2"/><path d="M20 9h2"/><path d="M20 15h2"/>'),
+    "book-open": ("line", '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'),
     "mic": ("line", '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/>'),
     "plug": ("line", '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>'),
     "filter": ("line", '<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>'),
@@ -757,24 +769,76 @@ KNOWS_ABOUT = {
            "Liderança de engenharia", "Fintech", "Sistemas de pagamento", "Pix"],
 }
 
+# Third-party mentions shown on /about/ ("In the press") and emitted as Person.subjectOf.
+# `cited_as` is the name form the source uses — older sources say "Moacyr Pereira".
+PRESS = [
+    {"type": "NewsArticle", "icon": "file-text", "date": "2026-10-21",
+     "title": "IAs made in Brazil", "url": "https://mittechreview.com.br/ias-made-in-brazil/",
+     "source": "MIT Technology Review Brasil", "author": "Bibiana Maia da Silva",
+     "publisher": "MIT Technology Review Brasil",
+     "cited_as": "Moacyr Ricardo",
+     "note": {"en": "CTO, formerly at QuintoAndar",
+              "pt": "CTO, “que passou pelo QuintoAndar”"}},
+    {"type": "NewsArticle", "icon": "file-text", "date": "2026-06",
+     "title": "Strattum atrai OneVC e Maya para preparar empresas para a era da IA",
+     "url": "https://pipelinevalor.globo.com/startups/noticia/strattum-atrai-onevc-e-maya-para-preparar-empresas-para-a-era-da-ia.ghtml",
+     "source": "Pipeline (Valor Econômico)", "publisher": "Pipeline (Valor Econômico)",
+     "cited_as": "Moacyr Ricardo",
+     "note": {"en": "on Strattum’s pre-seed round", "pt": "sobre a rodada pre-seed da Strattum"}},
+    {"type": "Book", "icon": "book-open", "date": "2020-09-28",
+     "title": "Da ideia ao bilhão",
+     "url": "https://www.companhiadasletras.com.br/9788582851135-da-ideia-ao-bilhao-4855/p",
+     "source": "Daniel Bergamasco · Portfolio-Penguin", "author": "Daniel Bergamasco",
+     "publisher": "Portfolio-Penguin", "cited_as": "Moacyr Pereira",
+     "note": {"en": "p. 30, head of engineering at QuintoAndar",
+              "pt": "p. 30, como head de engenharia no QuintoAndar"}},
+    {"type": "VideoObject", "icon": "mic", "date": "2020",
+     "title": "SECOMP 2020 — Abertura", "url": "https://www.youtube.com/watch?v=fHXR0CGqRpw",
+     "source": "SECOMP Unicamp", "cited_as": "Moacyr Pereira",
+     "note": {"en": "opening-session speaker, Unicamp’s computing week",
+              "pt": "palestrante na abertura da Semana da Computação da Unicamp"}},
+]
+
 PERSON_ID = SITE + "/about/#person"
 
 
-def person_ld(lang):
-    """The site-wide Person node. Referenced by @id from Service providers."""
+def person_ld(lang, mentions=False):
+    """The site-wide Person node. Referenced by @id from Service providers.
+    With mentions=True (the about page) it also lists third-party works about the
+    person as subjectOf, built from the same PRESS data the page renders."""
     job_title = ("Principal Engineer, Fractional CTO & Advisor" if lang == "en"
                  else "Principal Engineer, CTO Fracional e Advisor")
-    return {
+    node = {
         "@type": "Person",
         "@id": PERSON_ID,
         "name": PERSON_NAME,
+        "alternateName": PERSON_ALT_NAMES,
+        "givenName": "Moacyr",
+        "additionalName": "Ricardo",
+        "familyName": "Pereira Neto",
         "url": SITE + ROUTES["about"][lang],
         "jobTitle": job_title,
         "image": SITE + "/assets/moacyr.jpg",
         "sameAs": [LINKEDIN, GITHUB],
         "knowsAbout": KNOWS_ABOUT[lang],
         "worksFor": {"@type": "Organization", "name": "iskeru", "url": SITE},
+        "alumniOf": {"@type": "Organization", "name": "QuintoAndar",
+                     "url": "https://www.quintoandar.com.br"},
     }
+    if mentions:
+        node["subjectOf"] = [press_ld(x) for x in PRESS]
+    return node
+
+
+def press_ld(x):
+    """A third-party work mentioning the person (book, article or video)."""
+    node = {"@type": x["type"], "name": x["title"], "url": x["url"],
+            "datePublished": x["date"], "inLanguage": "pt-BR"}
+    if x.get("author"):
+        node["author"] = {"@type": "Person", "name": x["author"]}
+    if x.get("publisher"):
+        node["publisher"] = {"@type": "Organization", "name": x["publisher"]}
+    return node
 
 
 def service_ld(name, service_type, desc, url):
@@ -1239,6 +1303,16 @@ def lead_item(x, lang):
     return f'          <li>{icon(x["icon"], "feat-ic")}<span>{x[lang]}</span></li>'
 
 
+def press_item(x, lang):
+    """One "In the press" row: source, linked title, year, and the name it cites."""
+    t = T[lang]
+    title = html.escape(x["title"])
+    return (f'          <li>{icon(x["icon"], "feat-ic")}<span>'
+            f'<a href="{html.escape(x["url"])}" target="_blank" rel="noopener">{title}</a>'
+            f' — {html.escape(x["source"])}, {x["date"][:4]}. '
+            f'{t["press_cited"]} “{x["cited_as"]}”: {x["note"][lang]}.</span></li>')
+
+
 def render_about(lang):
     t = T[lang]
     stats = "\n".join(stat_item(s, lang) for s in STATS)
@@ -1247,6 +1321,7 @@ def render_about(lang):
     timeline = "\n".join(timeline_item(x, lang) for x in TIMELINE)
     work = "\n".join(home_card(p, lang) for p in PRODUCTS)
     oss = "\n".join(oss_card(g, lang) for g in GITHUB_PROJECTS)
+    press = "\n".join(press_item(x, lang) for x in PRESS)
     help_items = "\n".join(
         f'          <li>{icon(HELP_ICONS[i], "feat-ic")}<span>{x}</span></li>'
         for i, x in enumerate(t["help_list"]))
@@ -1323,6 +1398,16 @@ def render_about(lang):
       </div>
     </section>
 
+    <section class="section section-alt" id="press">
+      <div class="container narrow">
+        <h2 class="section-title">{t['press_title']}</h2>
+        <p class="section-sub">{t['press_intro']}</p>
+        <ul class="links-list links-list-icons">
+{press}
+        </ul>
+      </div>
+    </section>
+
     <section class="section">
       <div class="container narrow">
         <h2 class="section-title">{t['help_title']}</h2>
@@ -1343,7 +1428,7 @@ def render_about(lang):
   </main>
 """
     return page(lang, "about", t["about_title"], t["about_desc"], body,
-                ld=ld_script([person_ld(lang)]))
+                ld=ld_script([person_ld(lang, mentions=True)]))
 
 
 def faq_section(title, faqs):
