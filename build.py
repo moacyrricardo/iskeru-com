@@ -38,6 +38,11 @@ def _asset_version(rel):
 STYLES_HREF = "/assets/styles.css?v=" + _asset_version("assets/styles.css")
 NBHY = "&#8209;"  # non-breaking hyphen, for "lineu-ai"
 PERSON_NAME = "Moacyr Ricardo"
+# Full legal name and the short form used in older third-party sources (book, talks).
+# Stated on /about/ and as Person.alternateName so readers and crawlers can tell the
+# names refer to one person.
+PERSON_FULL_NAME = "Moacyr Ricardo Pereira Neto"
+PERSON_ALT_NAMES = [PERSON_FULL_NAME, "Moacyr Pereira Neto", "Moacyr Pereira"]
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
@@ -486,6 +491,12 @@ T = {
             "<strong>Custom development</strong> — complete solutions end to end, with a focus on <strong>AI services</strong> and integrations.",
         ],
         "help_cta": "Want to talk about a project? ",
+        "press_title": "Press & talks",
+        "press_intro": "At QuintoAndar I went by my surname — Moacyr Pereira, or Pereira Neto — so that’s the name you’ll find in the book and talks from those years. Today I go by Moacyr Ricardo.",
+        "press_cited": "as",
+        "press_read": {"NewsArticle": "Read the article", "Book": "About the book", "VideoObject": "Watch the talk"},
+        "footer_owner": "Moacyr Ricardo Pereira Neto",
+        "privacy_owner": "iskeru.com is run by Moacyr Ricardo Pereira Neto.",
         "find_title": "Where to find me",
         "headline": "Principal Engineer · Fractional CTO & Advisor · Founding team, ex-QuintoAndar",
         "open_chip": "Open to advisory & collaboration",
@@ -613,6 +624,12 @@ T = {
             "<strong>Desenvolvimento sob medida</strong> — soluções completas de ponta a ponta, com foco em <strong>serviços de IA</strong> e integrações.",
         ],
         "help_cta": "Quer conversar sobre um projeto? ",
+        "press_title": "Imprensa e palestras",
+        "press_intro": "No QuintoAndar eu usava o sobrenome — Moacyr Pereira, ou Pereira Neto —, e é assim que apareço no livro e nas palestras daquela época. Hoje uso Moacyr Ricardo.",
+        "press_cited": "como",
+        "press_read": {"NewsArticle": "Ler a matéria", "Book": "Sobre o livro", "VideoObject": "Assistir"},
+        "footer_owner": "Moacyr Ricardo Pereira Neto",
+        "privacy_owner": "O iskeru.com é mantido por Moacyr Ricardo Pereira Neto.",
         "find_title": "Onde me encontrar",
         "headline": "Principal Engineer · CTO Fracional & Advisor · Time fundador, ex-QuintoAndar",
         "open_chip": "Aberto a advisory e colaborações",
@@ -757,24 +774,88 @@ KNOWS_ABOUT = {
            "Liderança de engenharia", "Fintech", "Sistemas de pagamento", "Pix"],
 }
 
+# Third-party mentions shown on /about/ ("Press & talks") and emitted as Person.subjectOf.
+# `cited_as` is the name the source uses (QuintoAndar-era sources use the surname:
+# "Moacyr Pereira Neto" in the book, "Moacyr Pereira" at SECOMP).
+# `quote` is verbatim from the source (always pt-BR), except for [bracketed] editorial
+# insertions; `quote_en` translates it for the EN page. Both are trusted HTML (links allowed). Items without a verified quote show `blurb` instead. A logo is used when
+# assets/press/<slug>.{svg,png,webp,jpg} exists; otherwise the outlet name is set as text.
+PRESS = [
+    {"slug": "mit-tech-review", "type": "NewsArticle", "date": "2026-10-21",
+     "outlet": "MIT Technology Review Brasil", "title": "IAs made in Brazil",
+     "url": "https://mittechreview.com.br/ias-made-in-brazil/",
+     "author": "Bibiana Maia da Silva", "publisher": "MIT Technology Review Brasil",
+     "cited_as": "Moacyr Ricardo",
+     "quote": "A dupla [Gabriela e Mariana, da <a href=\"https://liatax.com.br\" target=\"_blank\" rel=\"noopener\">liatax.com.br</a>] também trouxe o CTO "
+              "Moacyr Ricardo que passou pelo QuintoAndar.",
+     "quote_en": "The duo [Gabriela and Mariana, of <a href=\"https://liatax.com.br\" target=\"_blank\" rel=\"noopener\">liatax.com.br</a>] also brought in "
+                 "CTO Moacyr Ricardo, who came from QuintoAndar."},
+    {"slug": "pipeline-valor", "type": "NewsArticle", "date": "2026-06",
+     "outlet": "Pipeline · Valor Econômico",
+     "title": "Strattum atrai OneVC e Maya para preparar empresas para a era da IA",
+     "url": "https://pipelinevalor.globo.com/startups/noticia/strattum-atrai-onevc-e-maya-para-preparar-empresas-para-a-era-da-ia.ghtml",
+     "publisher": "Pipeline (Valor Econômico)", "cited_as": "Moacyr Ricardo",
+     "blurb": {"en": "Coverage of Strattum’s US$3.2M pre-seed round, co-led by OneVC and Maya Capital.",
+               "pt": "A rodada pre-seed de US$ 3,2 milhões da Strattum, liderada pela OneVC e pela Maya Capital."}},
+    {"slug": "da-ideia-ao-bilhao", "type": "Book", "date": "2020-09-28",
+     "outlet": "Da ideia ao bilhão", "title": "Da ideia ao bilhão",
+     "url": "https://www.companhiadasletras.com.br/9788582851135-da-ideia-ao-bilhao-4855/p",
+     "author": "Daniel Bergamasco", "publisher": "Portfolio-Penguin",
+     "cited_as": "Moacyr Pereira Neto", "locator": "p. 30",
+     "quote": "…alguns jovens talentosos, como Moacyr Pereira Neto, aluno da Unicamp, que entrou "
+              "na função de desenvolvedor. […] Anos depois, nos tempos de fartura, Moacyr virou "
+              "head de engenharia, acima de mais de 140 profissionais.",
+     "quote_en": "…a few talented young people, like Moacyr Pereira Neto, a Unicamp student who "
+                 "joined as a developer. […] Years later, in the boom years, Moacyr became head "
+                 "of engineering, over more than 140 people.",
+     "byline": "Daniel Bergamasco · Portfolio-Penguin"},
+    {"slug": "secomp-unicamp", "type": "VideoObject", "date": "2020",
+     "outlet": "SECOMP Unicamp", "title": "SECOMP 2020 — Abertura",
+     "url": "https://www.youtube.com/watch?v=fHXR0CGqRpw", "cited_as": "Moacyr Pereira",
+     "blurb": {"en": "Opening session of Unicamp’s Computing Week, a student-run event.",
+               "pt": "Abertura da Semana da Computação da Unicamp, organizada pelos alunos."}},
+]
+
 PERSON_ID = SITE + "/about/#person"
 
 
-def person_ld(lang):
-    """The site-wide Person node. Referenced by @id from Service providers."""
+def person_ld(lang, mentions=False):
+    """The site-wide Person node. Referenced by @id from Service providers.
+    With mentions=True (the about page) it also lists third-party works about the
+    person as subjectOf, built from the same PRESS data the page renders."""
     job_title = ("Principal Engineer, Fractional CTO & Advisor" if lang == "en"
                  else "Principal Engineer, CTO Fracional e Advisor")
-    return {
+    node = {
         "@type": "Person",
         "@id": PERSON_ID,
         "name": PERSON_NAME,
+        "alternateName": PERSON_ALT_NAMES,
+        "givenName": "Moacyr",
+        "additionalName": "Ricardo",
+        "familyName": "Pereira Neto",
         "url": SITE + ROUTES["about"][lang],
         "jobTitle": job_title,
         "image": SITE + "/assets/moacyr.jpg",
         "sameAs": [LINKEDIN, GITHUB],
         "knowsAbout": KNOWS_ABOUT[lang],
         "worksFor": {"@type": "Organization", "name": "iskeru", "url": SITE},
+        "alumniOf": {"@type": "Organization", "name": "QuintoAndar",
+                     "url": "https://www.quintoandar.com.br"},
     }
+    if mentions:
+        node["subjectOf"] = [press_ld(x) for x in PRESS]
+    return node
+
+
+def press_ld(x):
+    """A third-party work mentioning the person (book, article or video)."""
+    node = {"@type": x["type"], "name": x["title"], "url": x["url"],
+            "datePublished": x["date"], "inLanguage": "pt-BR"}
+    if x.get("author"):
+        node["author"] = {"@type": "Person", "name": x["author"]}
+    if x.get("publisher"):
+        node["publisher"] = {"@type": "Organization", "name": x["publisher"]}
+    return node
 
 
 def service_ld(name, service_type, desc, url):
@@ -1001,7 +1082,7 @@ def footer(lang):
         <a href="{home}#contact">{nav['contact']}</a>
         <a href="{ROUTES['privacy'][lang]}">{nav['privacy']}</a>
       </nav>
-      <p class="footer-copy">&copy; <span id="year">2026</span> iskeru</p>
+      <p class="footer-copy">&copy; <span id="year">2026</span> iskeru · {T[lang]['footer_owner']}</p>
     </div>
   </footer>
 
@@ -1239,6 +1320,37 @@ def lead_item(x, lang):
     return f'          <li>{icon(x["icon"], "feat-ic")}<span>{x[lang]}</span></li>'
 
 
+def press_logo(x):
+    """The outlet's logo if one was dropped in assets/press/, else its name as a wordmark."""
+    for ext in ("svg", "png", "webp", "jpg"):
+        if os.path.exists(os.path.join(ROOT, "assets", "press", f"{x['slug']}.{ext}")):
+            return (f'<img class="press-logo" src="/assets/press/{x["slug"]}.{ext}" '
+                    f'alt="{html.escape(x["outlet"])}" loading="lazy" />')
+    return f'<span class="press-wordmark">{html.escape(x["outlet"])}</span>'
+
+
+def press_item(x, lang):
+    """One press/talk card: outlet logo, the verbatim quote (or a blurb), and the source."""
+    t = T[lang]
+    if x.get("quote"):
+        body = f'<blockquote lang="pt-BR">“{x["quote"]}”</blockquote>'
+        if lang == "en":
+            body += f'\n            <p class="press-tr">{x["quote_en"]}</p>'
+    else:
+        body = f'<p class="press-blurb">{html.escape(x["blurb"][lang])}</p>'
+    # The title is already the card's heading when it names the work itself (the book).
+    meta = [] if x["title"] == x["outlet"] else [f'<cite>{html.escape(x["title"])}</cite>']
+    if x.get("byline"):
+        meta.append(html.escape(x["byline"]))
+    meta.append(x["date"][:4] + (f', {x["locator"]}' if x.get("locator") else ""))
+    return f"""          <article class="press-card">
+            <div class="press-head">{press_logo(x)}</div>
+            {body}
+            <p class="press-meta">{" · ".join(meta)}</p>
+            <a class="card-link" href="{html.escape(x['url'])}" target="_blank" rel="noopener"><span>{t['press_read'][x['type']]}</span>{icon('arrow-right')}</a>
+          </article>"""
+
+
 def render_about(lang):
     t = T[lang]
     stats = "\n".join(stat_item(s, lang) for s in STATS)
@@ -1247,6 +1359,7 @@ def render_about(lang):
     timeline = "\n".join(timeline_item(x, lang) for x in TIMELINE)
     work = "\n".join(home_card(p, lang) for p in PRODUCTS)
     oss = "\n".join(oss_card(g, lang) for g in GITHUB_PROJECTS)
+    press = "\n".join(press_item(x, lang) for x in PRESS)
     help_items = "\n".join(
         f'          <li>{icon(HELP_ICONS[i], "feat-ic")}<span>{x}</span></li>'
         for i, x in enumerate(t["help_list"]))
@@ -1254,7 +1367,7 @@ def render_about(lang):
     <section class="hero">
       <div class="container">
         <div class="profile-hero">
-          <img class="avatar" src="/assets/moacyr.jpg" width="120" height="120" alt="Moacyr Ricardo" />
+          <img class="avatar" src="/assets/moacyr.jpg" width="120" height="120" alt="Moacyr Ricardo Pereira Neto" />
           <div class="profile-intro">
             <p class="eyebrow">{t['about_eyebrow']}</p>
             <h1>Moacyr Ricardo</h1>
@@ -1323,6 +1436,16 @@ def render_about(lang):
       </div>
     </section>
 
+    <section class="section section-alt" id="press">
+      <div class="container">
+        <h2 class="section-title">{t['press_title']}</h2>
+        <p class="section-sub">{t['press_intro']}</p>
+        <div class="press-grid">
+{press}
+        </div>
+      </div>
+    </section>
+
     <section class="section">
       <div class="container narrow">
         <h2 class="section-title">{t['help_title']}</h2>
@@ -1343,7 +1466,7 @@ def render_about(lang):
   </main>
 """
     return page(lang, "about", t["about_title"], t["about_desc"], body,
-                ld=ld_script([person_ld(lang)]))
+                ld=ld_script([person_ld(lang, mentions=True)]))
 
 
 def faq_section(title, faqs):
@@ -1469,7 +1592,7 @@ def render_privacy(lang):
         <h2 class="section-title" style="margin-top:48px;">{t['privacy_withdraw_title']}</h2>
         <p>{t['privacy_withdraw_p']}</p>
 
-        <p style="margin-top:32px;">{t['privacy_contact_pre']}<a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+        <p style="margin-top:32px;">{t['privacy_owner']} {t['privacy_contact_pre']}<a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
       </div>
     </section>
   </main>
@@ -1906,6 +2029,70 @@ def render_sitemap():
             + "\n".join(urls) + "\n</urlset>\n")
 
 
+# ----------------------------------------------------------------------------
+# llms.txt (llmstxt.org) — a plain-Markdown map of the site for AI tools.
+# Generated from the same data as the pages so it can't drift; English, with
+# the Portuguese URL alongside each page.
+# ----------------------------------------------------------------------------
+def plain(text):
+    """Strip tags and entities from a site string for plain-text output."""
+    # Non-breaking hyphens (NBHY) keep names intact on the page; plain text wants "-".
+    return html.unescape(re.sub(r"<[^>]+>", "", text)).replace("\u2011", "-").strip()
+
+
+def render_llms_txt():
+    t = T["en"]
+    pages = [("home", "Home", t["home_desc"]),
+             ("about", "About Moacyr Ricardo", t["about_desc"]),
+             ("fractional_cto", "Fractional CTO", t["fcto_desc"]),
+             ("custom_dev", "Custom development", t["cdev_desc"]),
+             ("products", "Products", t["products_page_desc"]),
+             ("posts", "Posts", "Articles on AI-assisted engineering and the products.")]
+    alt = " and ".join(f'"{n}"' for n in PERSON_ALT_NAMES[1:])
+    out = [
+        "# Moacyr Ricardo — iskeru",
+        "",
+        f"> {PERSON_NAME} ({PERSON_FULL_NAME}) is a Principal Engineer, fractional CTO and "
+        "advisor in Brazil, on QuintoAndar's founding engineering team and later its head of "
+        "engineering. iskeru is where he builds his own products, with a focus on AI services.",
+        "",
+        f"Names: he goes by {PERSON_NAME}. Sources from his QuintoAndar years use the surname "
+        f"instead — {alt} — and refer to the same person. The site is bilingual: English at /, "
+        "Brazilian Portuguese under /pt/.",
+        "",
+        "## Pages",
+        "",
+    ]
+    for key, name, desc in pages:
+        out.append(f"- [{name}]({SITE}{ROUTES[key]['en']}): {plain(desc)} "
+                   f"(PT: {SITE}{ROUTES[key]['pt']})")
+    out += ["", "## Press & talks", ""]
+    for x in PRESS:
+        what = plain(x["quote_en"]) if x.get("quote_en") else plain(x["blurb"]["en"])
+        loc = f", {x['locator']}" if x.get("locator") else ""
+        src = x.get("byline") if x["outlet"] == x["title"] else x["outlet"]
+        out.append(f"- [{x['title']}]({x['url']}): {src}, {x['date'][:4]}{loc}. "
+                   f"Cited as \"{x['cited_as']}\". {what}")
+    out += ["", "## Products", ""]
+    for pr in PRODUCTS:
+        url = pr.get("link") or pr.get("cta_href", "")
+        if not url or url.startswith("mailto:"):
+            url = SITE + ROUTES["products"]["en"] + "#" + pr["slug"]
+        status = {"live": "live", "soon": "coming soon", "oss": "open source"}[pr["status"]]
+        out.append(f"- [{plain(pr['name'])}]({url}): {plain(pr['en']['short'])} ({status})")
+    out += ["", "## Posts", ""]
+    for post in POSTS:
+        m = post["langs"]["en"]["meta"]
+        out.append(f"- [{m['title']}]({SITE}{ROUTES[post['key']]['en']}): {plain(m.get('summary', ''))} "
+                   f"({post['date']}; PT: {SITE}{ROUTES[post['key']]['pt']})")
+    out += ["", "## Open source", ""]
+    for g in GITHUB_PROJECTS:
+        out.append(f"- [{g['name']}]({g['url']}): {plain(g['en'])}")
+    out += ["", "## Contact", "",
+            f"- Email: {EMAIL}", f"- LinkedIn: {LINKEDIN}", f"- GitHub: {GITHUB}", ""]
+    return "\n".join(out)
+
+
 def clean():
     """Wipe and recreate dist/ so every build is reproducible (no stragglers)."""
     shutil.rmtree(DIST, ignore_errors=True)
@@ -1952,6 +2139,7 @@ def main():
     # Single bilingual 404 at the web root (no lang loop, no /pt/ variant).
     write(os.path.join(DIST, "404.html"), render_notfound())
     write(os.path.join(DIST, "sitemap.xml"), render_sitemap())
+    write(os.path.join(DIST, "llms.txt"), render_llms_txt())
     copy_static()
     copy_post_media()
     seo_selfcheck()

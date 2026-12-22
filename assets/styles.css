@@ -587,3 +587,40 @@ h1, h2, h3 { font-family: var(--font-display); }
   .post-embed iframe { height: 460px; }
   .product .product-post { margin-left: 0; }
 }
+
+/* ---------- Press & talks (about page) ---------- */
+.press-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 22px;
+}
+.press-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+}
+.press-head { min-height: 32px; display: flex; align-items: center; margin-bottom: 18px; }
+.press-logo { max-height: 32px; max-width: 220px; width: auto; }
+.press-wordmark {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.press-card blockquote {
+  margin: 0 0 10px;
+  padding-left: 16px;
+  border-left: 3px solid var(--accent);
+  font-size: 1.08rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+.press-tr { margin: 0 0 14px; padding-left: 19px; font-size: 0.9rem; color: var(--text-muted); font-style: italic; }
+.press-blurb { margin: 0 0 14px; color: var(--text); }
+.press-meta { margin: 0 0 18px; font-size: 0.88rem; color: var(--text-muted); }
+.press-meta cite { font-style: italic; }
