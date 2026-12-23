@@ -809,9 +809,14 @@ PRESS = [
                  "joined as a developer. […] Years later, in the boom years, Moacyr became head "
                  "of engineering, over more than 140 people.",
      "byline": "Daniel Bergamasco · Portfolio-Penguin"},
-    {"slug": "secomp-unicamp", "type": "VideoObject", "date": "2020",
+    {"slug": "secomp-unicamp", "type": "VideoObject", "date": "2020-09-22",
      "outlet": "SECOMP Unicamp", "title": "SECOMP 2020 — Abertura",
      "url": "https://www.youtube.com/watch?v=fHXR0CGqRpw", "cited_as": "Moacyr Pereira",
+     # Google's VideoObject checks require uploadDate + thumbnailUrl, and want
+     # description + embedUrl/contentUrl (Search Console flagged them). From YouTube.
+     "video": {"uploadDate": "2020-09-22T05:15:38-07:00",
+               "thumbnailUrl": "https://i.ytimg.com/vi/fHXR0CGqRpw/maxresdefault.jpg",
+               "embedUrl": "https://www.youtube.com/embed/fHXR0CGqRpw"},
      "blurb": {"en": "Opening session of Unicamp’s Computing Week, a student-run event.",
                "pt": "Abertura da Semana da Computação da Unicamp, organizada pelos alunos."}},
 ]
@@ -855,6 +860,9 @@ def press_ld(x):
         node["author"] = {"@type": "Person", "name": x["author"]}
     if x.get("publisher"):
         node["publisher"] = {"@type": "Organization", "name": x["publisher"]}
+    if x["type"] == "VideoObject":
+        node.update(x["video"])
+        node["description"] = plain(x["blurb"]["pt"])
     return node
 
 
