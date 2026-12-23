@@ -1778,7 +1778,7 @@ def md_inline(text, pid):
 
 _EMBED_RE = re.compile(r"^\*\(embed:.*?([\w.-]+\.html)\)\*$")
 _NOTE_RE = re.compile(r"^\*\((?!embed:)((?:(?!\)\*).)+)\)\*$")   # no ")*" inside: one aside per line
-_BLOCK_START = re.compile(r"(#{1,4} |>|\||- |!\[)")
+_BLOCK_START = re.compile(r"(#{1,4} |>|\||- |!\[|```)")
 
 
 def render_markdown(src, pid, embed_title):
@@ -1809,6 +1809,17 @@ def render_markdown(src, pid, embed_title):
         if m:   # *(aside)* on its own line: a small italic note
             out.append(f'<p class="post-note">({md_inline(m.group(1), pid)})</p>')
             i += 1
+            continue
+        if ln.startswith("```"):   # fenced code block: shown verbatim, no inline markup
+            i += 1
+            buf = []
+            while i < len(lines) and not lines[i].startswith("```"):
+                buf.append(lines[i])
+                i += 1
+            if i == len(lines):
+                raise SystemExit(f"posts/{pid}: unclosed ``` code block")
+            i += 1
+            out.append(f"<pre><code>{html.escape(chr(10).join(buf), quote=False)}</code></pre>")
             continue
         if ln.startswith("!["):
             out.append(f'<figure class="post-figure">{md_inline(ln.strip(), pid)}</figure>')

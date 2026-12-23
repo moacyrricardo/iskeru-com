@@ -561,6 +561,8 @@ h1, h2, h3 { font-family: var(--font-display); }
 .prose ul { padding-left: 1.2em; margin: 0 0 1.2em; }
 .prose li { margin: 0.3em 0; }
 .prose code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: 6px; padding: 1px 6px; }
+.prose pre { margin: 1.2em 0; padding: 14px 16px; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--radius-sm); overflow-x: auto; }
+.prose pre code { background: none; border: 0; padding: 0; font-size: 0.86em; white-space: pre-wrap; word-break: break-word; }
 .prose blockquote { margin: 1.4em 0; padding: 14px 18px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; color: var(--text-muted); }
 .prose blockquote p { margin: 0; }
 .table-wrap { overflow-x: auto; margin: 0 0 1.4em; border: 1px solid var(--border); border-radius: var(--radius-sm); }
