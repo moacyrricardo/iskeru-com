@@ -1097,6 +1097,25 @@ def footer(lang):
         tg.setAttribute('aria-expanded', open);
       }});
     }}
+    // Post images open in a dialog; without JS the link still opens the file in a new tab.
+    var imgs = document.querySelectorAll('a.post-img');
+    if (imgs.length && window.HTMLDialogElement) {{
+      var dlg = document.createElement('dialog');
+      dlg.className = 'lightbox';
+      dlg.innerHTML = '<button class="lightbox-close" aria-label="Close">&times;</button><img alt="">';
+      document.body.appendChild(dlg);
+      var big = dlg.querySelector('img');
+      dlg.addEventListener('click', function () {{ dlg.close(); }});
+      imgs.forEach(function (a) {{
+        a.addEventListener('click', function (e) {{
+          e.preventDefault();
+          var im = a.querySelector('img');
+          big.src = a.href;
+          big.alt = im ? im.alt : '';
+          dlg.showModal();
+        }});
+      }});
+    }}
   </script>
 {consent_banner(lang)}</body>
 </html>
@@ -1745,9 +1764,11 @@ def md_inline(text, pid):
     s = html.escape(text, quote=False)
     s = re.sub(r"&lt;i&gt;(.*?)&lt;/i&gt;", r"<em>\1</em>", s)
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
-    s = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)",
-               lambda m: f'<img src="{m.group(2) if "/" in m.group(2) else media_url(pid, m.group(2))}" '
-                         f'alt="{m.group(1)}" loading="lazy" />', s)
+    def _img(m):   # every post image links to its full-size file, so a small one can be expanded
+        src = m.group(2) if "/" in m.group(2) else media_url(pid, m.group(2))
+        return (f'<a class="post-img" href="{src}" target="_blank" rel="noopener">'
+                f'<img src="{src}" alt="{m.group(1)}" loading="lazy" /></a>')
+    s = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", _img, s)
     s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2">\1</a>', s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", s)
@@ -1757,7 +1778,7 @@ def md_inline(text, pid):
 
 _EMBED_RE = re.compile(r"^\*\(embed:.*?([\w.-]+\.html)\)\*$")
 _NOTE_RE = re.compile(r"^\*\((?!embed:)((?:(?!\)\*).)+)\)\*$")   # no ")*" inside: one aside per line
-_BLOCK_START = re.compile(r"(#{1,4} |>|\||- |!\[)")
+_BLOCK_START = re.compile(r"(#{1,4} |>|\||- |!\[|```)")
 
 
 def render_markdown(src, pid, embed_title):
@@ -1788,6 +1809,17 @@ def render_markdown(src, pid, embed_title):
         if m:   # *(aside)* on its own line: a small italic note
             out.append(f'<p class="post-note">({md_inline(m.group(1), pid)})</p>')
             i += 1
+            continue
+        if ln.startswith("```"):   # fenced code block: shown verbatim, no inline markup
+            i += 1
+            buf = []
+            while i < len(lines) and not lines[i].startswith("```"):
+                buf.append(lines[i])
+                i += 1
+            if i == len(lines):
+                raise SystemExit(f"posts/{pid}: unclosed ``` code block")
+            i += 1
+            out.append(f"<pre><code>{html.escape(chr(10).join(buf), quote=False)}</code></pre>")
             continue
         if ln.startswith("!["):
             out.append(f'<figure class="post-figure">{md_inline(ln.strip(), pid)}</figure>')
