@@ -19,11 +19,11 @@ translated_by: Claude
 
 They say Santos Dumont used to say it: "produto bão é produto no ar", roughly "a good product is a product in the air" (in Portuguese "no ar" means both "live" and "airborne", which suits the man who flew the 14-bis). I don't know if it's true, but the line hung on the wall of QuintoAndar's second office, and whoever put it there ([André](https://www.linkedin.com/in/andrepenha/), [Péricles](https://www.linkedin.com/in/periclesgumerato/), [Diego](https://www.linkedin.com/in/diequeiroz/)) gave it a prominent place in how I work. It's not a new philosophy: good old Mark Zuckerberg was already saying "Done is better than perfect". But to get to done, you need to *try*.
 
-On the other wall there was this one from "Master Fyoda" (I'm pretty sure it was Péricles's): "Do or do not. There is NO try.". Back then, around 2014, the idea was to commit to solving the messes in front of us; today I think what matters more is getting things started. LLMs get you to the result once you get the question right. And sometimes you really don't know the question: so throwing it away and trying again can be a way to find it. So just do it, just try. Or, if you're a Nike fan, the good old *just do it*. With the right tools, you can keep iterating and watch the question take shape before your eyes. What worked for me was prototyping and organizing things into reports: grab a seat, here comes the story.
+On the other wall there was this one from "Master Fyoda" (I'm pretty sure it was Péricles's): "Do or do not. There is NO try.". Back then, around 2014, the idea was to commit to solving the messes in front of us; today I think what matters more is getting things started. **LLMs get you to the result once you get the question right.** And sometimes you really don't know the question: so throwing it away and trying again can be a way to find it. **So just do it, just try.** Or, if you're a Nike fan, the good old *just do it*. With the right tools, you can keep iterating and watch the question take shape before your eyes. What worked for me was prototyping and organizing things into reports: grab a seat, here comes the story.
 
 There were two situations, not at the same time and with different goals:
 
-- **A 4G modem gathering dust**, one of those pocket 4G routers with a battery. I used it as a portable network with the SIM taken out of my phone (at my kids' parties, for example, it's what keeps the Google Nest speakers playing), but its interface looked like 2012, with no control at all over who connects, and in the US it wouldn't get 4G. It has its own battery.
+- **A 4G modem gathering dust**, one of those pocket 4G routers with a battery. I used it as a portable network with the SIM taken out of my phone (at my kids' parties, for example, it's what keeps the Google Nest speakers playing), but its interface looked like 2012, with no control at all over who connects, and in the US it wouldn't get 4G.
 - **The wall charger for the electric car**, 7.4 kW, 32 A, whose cord got yanked and which stopped working.
 
 In both, I started the same way: a direct prompt without much ambition, still not knowing what I'd do with whatever came back.
@@ -32,9 +32,21 @@ In both, I started the same way: a direct prompt without much ambition, still no
 
 The first step was never a detailed plan. It was a concrete draft, made by the AI, that I could hold in my hands: either a screen or a manual.
 
-**On the MiFi, a screen.** Before touching anything on the device, I took the original interface's files and asked: "use /prototype:mockup to improve its look and feel and ux". [/prototype:mockup](https://moacyrricardo.github.io/skills/prototype-guide.html) is a skill I use for this: it clones the real screen and applies only the change, in a clickable HTML page. Instead of discussing what the new interface should be, I had it to click, get wrong and adjust. Three weeks later, when I asked whether the MiFi could become a Wi-Fi repeater, one of the first steps was again a mockup, which ended up as the "source of truth" for the screens in the spec.
+**On the MiFi, a screen.** Before touching anything on the device, I took the original interface's files and asked:
 
-**On the charger, a manual.** I took some photos and opened a session in Antigravity (Google's agent): "help me find disassemble instructions and build me a fix manual using /rich-html:report". [/rich-html:report](https://moacyrricardo.github.io/skills/rich-html-guide.html) is another skill of mine: it pulls the sources together and builds an HTML document with the conclusion on top and the evidence one click below.
+```
+use /prototype:mockup to improve its look and feel and ux
+```
+
+[/prototype:mockup](https://moacyrricardo.github.io/skills/prototype-guide.html) is a skill I use for this: it clones the real screen and applies only the change, in a clickable HTML page. Instead of discussing what the new interface should be, I had it to click, get wrong and adjust. Three weeks later, when I asked whether the MiFi could become a Wi-Fi repeater, one of the first steps was again a mockup, which ended up as the "source of truth" for the screens in the spec.
+
+**On the charger, a manual.** I took some photos and opened a session in Antigravity (Google's agent):
+
+```
+help me find disassemble instructions and build me a fix manual using /rich-html:report
+```
+
+[/rich-html:report](https://moacyrricardo.github.io/skills/rich-html-guide.html) is another skill of mine: it pulls the sources together and builds an HTML document with the conclusion on top and the evidence one click below.
 
 ![The charger closed, with the cord slipped out of its entry and the colored wires exposed after the yank](carregador-cabo-puxado.jpg)
 

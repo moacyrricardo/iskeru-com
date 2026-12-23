@@ -18,11 +18,11 @@ cover: poster-produto-bao.png
 
 Dizem que o Santos Dumont falava isso aí: produto bão é produto no ar. Não sei se é verdade, mas essa frase ficava na parede do segundo escritório do QuintoAndar, e quem pendurou ([André](https://www.linkedin.com/in/andrepenha/), [Péricles](https://www.linkedin.com/in/periclesgumerato/), [Diego](https://www.linkedin.com/in/diequeiroz/)) fez ela ganhar um papel de destaque no meu processo de trabalho. Não é uma filosofia nova: o Markinho já falava "Done is better than perfect". Mas pra chegar no done, precisa do *try*.
 
-Na outra parede tinha esse do 'mestre fyoda' (quase certeza de que era do Péricles): "Do or do not. There is NO try.". Enquanto naquela época, meados de 2014, a ideia era a gente se comprometer a resolver os pepinos, hoje eu acho mais importante iniciar as coisas. LLMs permitem a gente chegar no resultado uma vez que a gente acerta a pergunta. E às vezes a gente não sabe a pergunta mesmo: então jogar fora e testar de novo pode ser um jeito de chegar nela. Então só faz - só tenta. Ou, se você for fã da Nike, no bom e velho *just do it*. Com as ferramentas certas, você consegue ir iterando e vendo a pergunta surgir diante dos seus olhos. Pra mim funcionou prototipar e organizar em relatórios: senta que lá vem história.
+Na outra parede tinha esse do 'mestre fyoda' (quase certeza de que era do Péricles): "Do or do not. There is NO try.". Enquanto naquela época, meados de 2014, a ideia era a gente se comprometer a resolver os pepinos, hoje eu acho mais importante iniciar as coisas. **LLMs permitem a gente chegar no resultado uma vez que a gente acerta a pergunta.** E às vezes a gente não sabe a pergunta mesmo: então jogar fora e testar de novo pode ser um jeito de chegar nela. **Então só faz - só tenta.** Ou, se você for fã da Nike, no bom e velho *just do it*. Com as ferramentas certas, você consegue ir iterando e vendo a pergunta surgir diante dos seus olhos. Pra mim funcionou prototipar e organizar em relatórios: senta que lá vem história.
 
 Foram duas situações - não simultâneas e com propostas diferentes:
 
-- **Um modem 4G encostado**, aquele roteador 4G de bolso com bateria. Usava como rede portátil tirando meu chip (nas festas das crianças, por exemplo, é ele que segura as caixinhas Google Nest de som), mas a interface parecia de 2012, sem controle nenhum de quem conecta, e nos EUA ele não pegou 4G. Ele tem bateria própria.
+- **Um modem 4G encostado**, aquele roteador 4G de bolso com bateria. Usava como rede portátil tirando meu chip (nas festas das crianças, por exemplo, é ele que segura as caixinhas Google Nest de som), mas a interface parecia de 2012, sem controle nenhum de quem conecta, e nos EUA ele não pegou 4G.
 - **O carregador de parede do carro elétrico**, 7,4 kW, 32 A, que levou um puxão no cabo e parou de funcionar.
 
 Nos dois, comecei do mesmo jeito: um prompt direto sem muita pretensão - ainda sem saber o que fazer com o que viria de resultado.
@@ -31,9 +31,21 @@ Nos dois, comecei do mesmo jeito: um prompt direto sem muita pretensão - ainda 
 
 O primeiro passo nunca foi um plano detalhado. Foi um rascunho concreto, gerado pela IA, que eu conseguia segurar na mão: ou uma tela, ou um manual.
 
-**No MiFi, uma tela.** Antes de mexer em qualquer coisa no aparelho, peguei os arquivos da interface original e pedi: "use /prototype:mockup to improve its look and feel and ux". O [/prototype:mockup](https://moacyrricardo.github.io/skills/prototype-guide.html) é uma skill que eu uso pra isso: ele clona a tela real e aplica só a mudança, num HTML clicável. Em vez de discutir como a interface nova deveria ser, eu tinha ela pra clicar, errar e ajustar. Três semanas depois, quando perguntei se dava pra transformar o MiFi num repetidor de wifi, um dos primeiros passos foi de novo um mockup, que acabou virando a "fonte da verdade" das telas na especificação.
+**No MiFi, uma tela.** Antes de mexer em qualquer coisa no aparelho, peguei os arquivos da interface original e pedi:
 
-**No carregador, um manual.** Tirei umas fotos e abri uma sessão no Antigravity (o agente do Google): "help me find disassemble instructions and build me a fix manual using /rich-html:report". O [/rich-html:report](https://moacyrricardo.github.io/skills/rich-html-guide.html) é outra skill minha: junta as fontes e monta um documento HTML com a conclusão em cima e a evidência um clique abaixo.
+```
+use /prototype:mockup to improve its look and feel and ux
+```
+
+O [/prototype:mockup](https://moacyrricardo.github.io/skills/prototype-guide.html) é uma skill que eu uso pra isso: ele clona a tela real e aplica só a mudança, num HTML clicável. Em vez de discutir como a interface nova deveria ser, eu tinha ela pra clicar, errar e ajustar. Três semanas depois, quando perguntei se dava pra transformar o MiFi num repetidor de wifi, um dos primeiros passos foi de novo um mockup, que acabou virando a "fonte da verdade" das telas na especificação.
+
+**No carregador, um manual.** Tirei umas fotos e abri uma sessão no Antigravity (o agente do Google):
+
+```
+help me find disassemble instructions and build me a fix manual using /rich-html:report
+```
+
+O [/rich-html:report](https://moacyrricardo.github.io/skills/rich-html-guide.html) é outra skill minha: junta as fontes e monta um documento HTML com a conclusão em cima e a evidência um clique abaixo.
 
 ![O carregador fechado, com o cabo escapando da entrada e os fios coloridos expostos depois do puxão](carregador-cabo-puxado.jpg)
 
