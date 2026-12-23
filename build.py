@@ -1097,6 +1097,25 @@ def footer(lang):
         tg.setAttribute('aria-expanded', open);
       }});
     }}
+    // Post images open in a dialog; without JS the link still opens the file in a new tab.
+    var imgs = document.querySelectorAll('a.post-img');
+    if (imgs.length && window.HTMLDialogElement) {{
+      var dlg = document.createElement('dialog');
+      dlg.className = 'lightbox';
+      dlg.innerHTML = '<button class="lightbox-close" aria-label="Close">&times;</button><img alt="">';
+      document.body.appendChild(dlg);
+      var big = dlg.querySelector('img');
+      dlg.addEventListener('click', function () {{ dlg.close(); }});
+      imgs.forEach(function (a) {{
+        a.addEventListener('click', function (e) {{
+          e.preventDefault();
+          var im = a.querySelector('img');
+          big.src = a.href;
+          big.alt = im ? im.alt : '';
+          dlg.showModal();
+        }});
+      }});
+    }}
   </script>
 {consent_banner(lang)}</body>
 </html>
@@ -1745,9 +1764,11 @@ def md_inline(text, pid):
     s = html.escape(text, quote=False)
     s = re.sub(r"&lt;i&gt;(.*?)&lt;/i&gt;", r"<em>\1</em>", s)
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
-    s = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)",
-               lambda m: f'<img src="{m.group(2) if "/" in m.group(2) else media_url(pid, m.group(2))}" '
-                         f'alt="{m.group(1)}" loading="lazy" />', s)
+    def _img(m):   # every post image links to its full-size file, so a small one can be expanded
+        src = m.group(2) if "/" in m.group(2) else media_url(pid, m.group(2))
+        return (f'<a class="post-img" href="{src}" target="_blank" rel="noopener">'
+                f'<img src="{src}" alt="{m.group(1)}" loading="lazy" /></a>')
+    s = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", _img, s)
     s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2">\1</a>', s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", s)
