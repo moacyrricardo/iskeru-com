@@ -60,6 +60,10 @@ possibly different people because nothing on the site connected them. Full name:
 - Verified against the sources: the MIT TR quote ("o CTO Moacyr Ricardo que passou pelo
   QuintoAndar") and the book's metadata (publisher page). **Not machine-verified:**
   Pipeline Valor refuses automated fetches. The headline comes from the URL, and the date
-  (June 2026) and mention come from secondary coverage of the round. The SECOMP video
-  description, which names "Moacyr Pereira" as a speaker, was seen only in a search snippet.
-  The owner should confirm both.
+  (June 2026) and mention come from secondary coverage of the round. The owner should
+  confirm it.
+- **Follow-up (Search Console, 2026-12-23):** Google flagged the SECOMP `VideoObject` for
+  missing `uploadDate` and `thumbnailUrl` (critical) and `description` and `embedUrl`
+  (recommended). These now come from the YouTube page and are tested. The same page
+  confirms the speaker list ("Palestrantes: Anderson Rocha, Ricardo Ortegon, Moacyr
+  Pereira") and the upload date, 2020-09-22.

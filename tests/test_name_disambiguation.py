@@ -82,6 +82,18 @@ class NameDisambiguationTest(unittest.TestCase):
             self.assertEqual(urls, [x["url"] for x in build.PRESS])
         self.assertNotIn("subjectOf", person(self.home))
 
+    def test_video_objects_meet_google_requirements(self):
+        # Search Console: uploadDate + thumbnailUrl are critical; description and
+        # contentUrl/embedUrl are recommended.
+        for page in (self.en, self.pt):
+            videos = [w for w in person(page)["subjectOf"] if w["@type"] == "VideoObject"]
+            self.assertTrue(videos)
+            for v in videos:
+                for field in ("name", "uploadDate", "thumbnailUrl", "description"):
+                    self.assertTrue(v.get(field), field)
+                self.assertTrue(v.get("embedUrl") or v.get("contentUrl"))
+                self.assertRegex(v["uploadDate"], r"^\d{4}-\d{2}-\d{2}T")
+
     def test_book_cites_page_30(self):
         book = next(x for x in build.PRESS if x["type"] == "Book")
         self.assertEqual(book["cited_as"], "Moacyr Pereira Neto")
