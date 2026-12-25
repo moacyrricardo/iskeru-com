@@ -369,8 +369,8 @@ CAPABILITIES = [
      "en": ("Security & auth", "Authentication, secrets handling and audit trails."),
      "pt": ("Segurança & autenticação", "Autenticação, gestão de segredos e trilhas de auditoria.")},
     {"icon": "layers",
-     "en": ("Architecture", "Scalable, well-structured backends and clean domains."),
-     "pt": ("Arquitetura", "Backends escaláveis, bem estruturados e domínios limpos.")},
+     "en": ("Architecture", "Backends that survive growth — I helped one go from a few listings a month to thousands of visits a week."),
+     "pt": ("Arquitetura", "Backends que aguentam crescer — ajudei um a sair de poucos anúncios por mês pra milhares de visitas por semana.")},
 ]
 
 # Experience timeline
@@ -397,16 +397,36 @@ LEADERSHIP = [
 ]
 
 TIMELINE = [
-    {"org": "Advisory & Fractional CTO", "period": {"en": "Ongoing", "pt": "Em andamento"},
-     "en": ("Advisor to companies & startups",
-            "Fractional CTO and advisory — technology, architecture and product decisions."),
-     "pt": ("Advisor de empresas e startups",
-            "CTO fracional e advisory — decisões de tecnologia, arquitetura e produto.")},
+    {"org": {"en": "Advisory & Fractional CTO", "pt": "Advisory e CTO fracional"},
+     "period": {"en": "2024 – now", "pt": "2024 – hoje"},
+     "en": ("Independent tech advisor",
+            "Fractional CTO and advisory for companies and startups: architecture, hiring and technical direction."),
+     "pt": ("Tech advisor independente",
+            "CTO fracional e advisory pra empresas e startups: arquitetura, contratação e direção técnica.")},
     {"org": "QuintoAndar", "period": {"en": "2013 – 2025", "pt": "2013 – 2025"},
-     "en": ("Founding team · Director · Principal Engineer",
-            "One of the first engineers at one of Latin America's largest proptechs; helped scale engineering to 15+ teams and 200+ services."),
-     "pt": ("Time fundador · Diretor · Principal Engineer",
-            "Um dos primeiros engenheiros em uma das maiores proptechs da América Latina; ajudei a escalar a engenharia para 15+ times e 200+ serviços.")},
+     "en": ("One of the first engineers",
+            "From the product's foundation to leading engineering across 15+ teams and 200+ services."),
+     "pt": ("Um dos primeiros engenheiros",
+            "Da base do produto à liderança de engenharia em 15+ times e 200+ serviços."),
+     # Role progression, newest first (titles as on LinkedIn).
+     "steps": [("2022 – 2025", "Principal Software Engineer"),
+               ("2021 – 2022", "Director of Software Engineering"),
+               ("2019 – 2021", "Head of Software Engineering"),
+               ("2017 – 2019", "Engineering Manager"),
+               ("2014 – 2017", "Lead Engineer"),
+               ("2013 – 2014", "Software Engineer")]},
+    {"org": {"en": "Before QuintoAndar", "pt": "Antes do QuintoAndar"},
+     "period": {"en": "2006 – 2012", "pt": "2006 – 2012"},
+     "en": ("Dextra · AsGa · Veridis · CFlex",
+            "An internship at a software house, Java desktop apps, biometric and RFID access control — with embedded software running on turnstiles — and fleet management for sugarcane harvesting."),
+     "pt": ("Dextra · AsGa · Veridis · CFlex",
+            "Estágio numa software house, Java desktop, controle de acesso com biometria e RFID — com software embarcado em catracas — e gestão de frota pra colheita de cana.")},
+    {"org": {"en": "Education", "pt": "Formação"},
+     "period": {"en": "2004 – 2012", "pt": "2004 – 2012"},
+     "en": ("Unicamp · COTUCA",
+            "BSc in Computer Science at Unicamp (2008–2012); IT technician at COTUCA, Unicamp's technical school (2004–2006)."),
+     "pt": ("Unicamp · COTUCA",
+            "Ciência da Computação na Unicamp (2008–2012); técnico em informática no COTUCA, o colégio técnico da Unicamp (2004–2006).")},
 ]
 
 # Selected public GitHub projects (curated; ordered by most recently updated)
@@ -451,19 +471,19 @@ T = {
         # home
         "home_title": "iskeru — digital products that simplify everyday life",
         "home_desc": "iskeru builds focused digital products across finance, AI automation, construction and events — boletim, hive, obralog, Cevem.Ai and more.",
-        "hero_h1": "Digital products that simplify everyday life.",
-        "hero_lede": "We build focused web tools — no noise, no clutter — each solving one real problem well. See what's live and what's on the way.",
+        "hero_h1": "Small products for the annoying parts of everyday life.",
+        "hero_lede": "From bank statements to party invites. iskeru is where I build my own products — each does one thing, lives at its own address and moves at its own pace.",
         "btn_products": "See products",
         "btn_about": "About iskeru",
-        "products_title": "Our products",
-        "products_sub": "Independent tools, each at its own address.",
+        "products_title": "The products",
+        "products_sub": "Each at its own address.",
         "learn_more": "Learn more",
         "teaser_title": "Work with me",
         "teaser_sub": "Beyond the products, I take on fractional-CTO, advisory and engineering-leadership work — and I've hired and grown a lot of engineers.",
         "view_profile": "View full profile",
         "company_title": "iskeru",
-        "company_p1": "iskeru is where I build and ship independent products. I believe in lean software — tools that do one thing well, easy to understand and quick to use — each with its own address, focus and pace.",
-        "company_p2": "The products serve a Brazilian audience, with native support for Pix, boletos and everyday services. There's always something new in the works — lineu-ai is next.",
+        "company_p1": "iskeru is where I build and ship my own products. I like small software: it does one thing, you get it in a minute, and it doesn't need a manual.",
+        "company_p2": "Everything is built for Brazil — Pix, boletos, Brazilian bank statements. lineu-ai is next.",
         "company_p3_pre": "iskeru is me — ",
         "company_p3_mid": ", Principal Engineer and ex-QuintoAndar (founding team), now building products and working as a fractional CTO and advisor.",
         "contact_title": "Contact",
@@ -476,15 +496,15 @@ T = {
         "products_lede": "iskeru builds independent products — some live, some on the way. Browse them by area below.",
         # about
         "about_title": "Moacyr Ricardo — Principal Engineer, Fractional CTO & Advisor",
-        "about_desc": "Moacyr Ricardo — Principal Engineer, Fractional CTO and advisor. Founding-team, Director & Principal Engineer at QuintoAndar. 18 years building software.",
+        "about_desc": "Moacyr Ricardo — Principal Engineer, fractional CTO and advisor. One of QuintoAndar's first engineers, later director of engineering. 20 years in software.",
         "about_eyebrow": "Profile",
-        "about_lede": "18 years building software — from one-man-team to leading 15+ teams and 200+ services. I advise companies and startups and build my own products, with a focus on AI services.",
+        "about_lede": "20 years writing software — from intern at a Campinas software house to director of engineering at QuintoAndar. Today I advise companies and startups and build my own products, usually with AI somewhere in the middle.",
         "bg_title": "Background",
         "bg_p1": "I've worked in software engineering for years, building production systems end to end — from backend to the final user experience. I was on the <strong>founding team at QuintoAndar</strong>, one of Latin America's largest proptechs, where I served as <strong>Director and Principal Engineer</strong>, working at scale with product and engineering teams to solve real problems for thousands of people.",
         "bg_p2_pre": "I work as an <strong>advisor to several companies and startups</strong>, helping teams make good technology, architecture and product decisions. In parallel, at ",
         "bg_p2_post": ", I apply that experience to build my own products: Cevem.Ai (invitations and RSVP), boletim (financial organization), minhabufunfa (personal finance) and, soon, lineu-ai.",
         "help_title": "How I can help",
-        "help_intro": "I work with companies and startups in flexible formats — from pointed advisory to full custom projects, end to end.",
+        "help_intro": "We can start small — one conversation about architecture — or you can bring me in to run the whole project.",
         "help_list": [
             "<strong>Fractional CTO</strong> — engineering leadership, hiring and team building, and technical direction, part-time.",
             "<strong>Advisory</strong> — ongoing support to founders and teams on technology, architecture and product.",
@@ -505,6 +525,8 @@ T = {
         "cap_title": "Capabilities",
         "cap_sub": "What I build with — the areas I go deep in.",
         "exp_title": "Experience",
+        "exp_intro": "I started as an intern in 2006 and worked on biometric access control and fleet management before joining QuintoAndar in March 2013 as one of its first engineers. I helped build the foundation that took it from a few listings a month to thousands of visits a week. Over the next twelve years I went through almost every rung of engineering and hired more than 200 engineers.",
+        "exp_motto": "I like getting things done — then doing them again, better.",
         "work_title": "Selected work",
         "work_sub": "Products I've designed and built at iskeru.",
         "oss_title": "Open source",
@@ -586,38 +608,38 @@ T = {
         "consent_privacy": "Política de privacidade",
         "home_title": "iskeru — produtos digitais que simplificam o dia a dia",
         "home_desc": "A iskeru cria produtos digitais focados em finanças, automação com IA, obras e eventos — boletim, hive, obralog, Cevem.Ai e mais.",
-        "hero_h1": "Produtos digitais que simplificam o dia a dia.",
-        "hero_lede": "Construímos ferramentas web focadas, sem ruído e sem complicação — cada uma resolvendo bem um problema real. Conheça o que já está no ar e o que está por vir.",
+        "hero_h1": "Produtos pequenos pra resolver chatices do dia a dia.",
+        "hero_lede": "De extrato bancário a convite de festa. A iskeru é onde eu construo meus próprios produtos — cada um resolve uma coisa só, tem seu endereço e anda no seu ritmo.",
         "btn_products": "Ver produtos",
         "btn_about": "Sobre a iskeru",
-        "products_title": "Nossos produtos",
-        "products_sub": "Soluções independentes, cada uma no seu próprio endereço.",
+        "products_title": "Os produtos",
+        "products_sub": "Cada um no seu endereço.",
         "learn_more": "Saiba mais",
         "teaser_title": "Trabalhe comigo",
         "teaser_sub": "Além dos produtos, atuo como CTO fracional, advisor e em liderança de engenharia — e já contratei e desenvolvi muitos engenheiros.",
         "view_profile": "Ver perfil completo",
         "company_title": "A iskeru",
-        "company_p1": "A iskeru é onde eu construo e lanço produtos digitais independentes. Acredito em software enxuto — ferramentas que fazem uma coisa bem feita, fáceis de entender e rápidas de usar — cada uma com seu próprio endereço, foco e ritmo.",
-        "company_p2": "Os produtos atendem o público brasileiro, com suporte nativo a Pix, boletos e aos serviços do dia a dia. Tem sempre algo novo a caminho — o lineu-ai é o próximo.",
+        "company_p1": "A iskeru é onde eu construo e lanço meus produtos. Prefiro software pequeno: faz uma coisa só, dá pra entender em um minuto e não pede manual.",
+        "company_p2": "Tudo pensado pro Brasil — Pix, boleto, extrato de banco brasileiro. O próximo é o lineu-ai.",
         "company_p3_pre": "A iskeru sou eu — ",
         "company_p3_mid": ", Principal Engineer e ex-QuintoAndar (time fundador), hoje criando produtos e atuando como CTO fracional e advisor.",
         "contact_title": "Contato",
-        "contact_text": "Quer falar com a gente, tirar uma dúvida ou propor uma parceria? Escreva para ",
+        "contact_text": "Quer conversar, tirar uma dúvida ou propor uma parceria? Escreve pra ",
         "products_page_title": "Produtos — iskeru",
         "products_page_desc": "Produtos da iskeru por área: Finanças, Automação com IA, Infraestrutura, Obras, Eventos e Condomínios — boletim, compute-admin, Cevem.Ai e mais.",
         "products_eyebrow": "Produtos",
         "products_h1": "Ferramentas focadas, organizadas por área.",
         "products_lede": "A iskeru constrói produtos independentes — alguns já no ar, outros a caminho. Conheça-os por área abaixo.",
         "about_title": "Moacyr Ricardo — Principal Engineer, CTO Fracional e Advisor",
-        "about_desc": "Moacyr Ricardo — Principal Engineer, CTO Fracional e advisor. Time fundador, Diretor e Principal Engineer na QuintoAndar. 18 anos construindo software.",
+        "about_desc": "Moacyr Ricardo — Principal Engineer, CTO fracional e advisor. Um dos primeiros engenheiros do QuintoAndar e depois diretor. 20 anos de software.",
         "about_eyebrow": "Perfil",
-        "about_lede": "18 anos construindo software — de one-man-team a liderar 15+ times e 200+ serviços. Assessoro empresas e startups e crio meus próprios produtos, com foco em serviços de IA.",
+        "about_lede": "20 anos escrevendo software — de estagiário numa software house em Campinas a diretor de engenharia no QuintoAndar. Hoje assessoro empresas e startups e construo meus próprios produtos, quase sempre com IA no meio.",
         "bg_title": "Trajetória",
         "bg_p1": "Atuo com engenharia de software há anos, construindo sistemas de produção de ponta a ponta — do backend à experiência final do usuário. Fiz parte do <strong>time fundador da QuintoAndar</strong>, uma das maiores proptechs da América Latina, onde atuei como <strong>Diretor e Principal Engineer</strong>, trabalhando em escala com times de produto e engenharia para resolver problemas reais de milhares de pessoas.",
         "bg_p2_pre": "Atuo como <strong>advisor de várias empresas e startups</strong>, ajudando times a tomar boas decisões de tecnologia, arquitetura e produto. Em paralelo, na ",
         "bg_p2_post": ", aplico essa experiência para criar produtos próprios: o Cevem.Ai (convites e RSVP), o boletim (organização financeira), o minhabufunfa (finanças pessoais) e, em breve, o lineu-ai.",
         "help_title": "Como posso ajudar",
-        "help_intro": "Trabalho com empresas e startups em formatos flexíveis — de advisory pontual a projetos sob medida de ponta a ponta.",
+        "help_intro": "Dá pra começar pequeno — uma conversa sobre arquitetura — ou me trazer pra tocar o projeto inteiro.",
         "help_list": [
             "<strong>CTO Fracional</strong> — liderança de engenharia, contratação e formação de times, e direção técnica, em meio período.",
             "<strong>Advisory</strong> — apoio contínuo a fundadores e times em tecnologia, arquitetura e produto.",
@@ -638,6 +660,8 @@ T = {
         "cap_title": "Capacidades",
         "cap_sub": "Com o que eu construo — as áreas em que vou fundo.",
         "exp_title": "Experiência",
+        "exp_intro": "Comecei como estagiário em 2006 e passei por controle de acesso com biometria e gestão de frota antes de entrar no QuintoAndar, em março de 2013, como um dos primeiros engenheiros. Ajudei a construir a base que levou a empresa de poucos anúncios por mês a milhares de visitas por semana. Nos quase 12 anos seguintes passei por quase todos os degraus da engenharia e contratei mais de 200 engenheiros.",
+        "exp_motto": "Gosto de fazer as coisas acontecerem — e depois fazer de novo, melhor.",
         "work_title": "Trabalhos selecionados",
         "work_sub": "Produtos que desenhei e construí na iskeru.",
         "oss_title": "Código aberto",
@@ -1312,15 +1336,20 @@ def cap_card(c, lang):
 
 def timeline_item(x, lang):
     role, desc = x[lang]
+    org = x["org"][lang] if isinstance(x["org"], dict) else x["org"]
+    steps = ""
+    if x.get("steps"):
+        rows = "".join(f'<li><span class="tl-step-period">{p}</span>{r}</li>' for p, r in x["steps"])
+        steps = f'\n            <ul class="tl-steps">{rows}</ul>'
     return f"""        <li class="tl-item">
           <span class="tl-dot" aria-hidden="true"></span>
           <div class="tl-body">
             <div class="tl-head">
-              <h3>{x['org']}</h3>
+              <h3>{org}</h3>
               <span class="tl-period">{x['period'][lang]}</span>
             </div>
             <p class="tl-role">{role}</p>
-            <p>{desc}</p>
+            <p>{desc}</p>{steps}
           </div>
         </li>"""
 
@@ -1436,6 +1465,8 @@ def render_about(lang):
     <section class="section section-alt">
       <div class="container narrow">
         <h2 class="section-title">{t['exp_title']}</h2>
+        <p class="exp-intro">{t['exp_intro']}</p>
+        <p class="exp-motto">{t['exp_motto']}</p>
         <ul class="timeline">
 {timeline}
         </ul>
