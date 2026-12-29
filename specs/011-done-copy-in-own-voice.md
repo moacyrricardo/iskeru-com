@@ -35,7 +35,7 @@ first job, an internship at Dextra, was in Dec 2006.
 ## Implementation notes
 
 - Built as a sample and previewed locally by the owner. The owner then rewrote the "Before
-  QuintoAndar" entry himself, describing what each job taught him, newest first.
+  QuintoAndar" entry in their own words, describing what each job taught him, newest first.
 - `timeline_item()` now accepts per-language `org` and optional `steps`. The CSS fix
   (`.tl-body` flex + `p:not(.tl-role)`) keeps the description muted and the period aligned
   when steps follow it.
