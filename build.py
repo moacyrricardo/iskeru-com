@@ -15,6 +15,9 @@ import json
 import os
 import re
 import shutil
+import sys
+import urllib.error
+import urllib.request
 
 SITE = "https://iskeru.com"
 EMAIL = "contato@iskeru.com"
@@ -2077,27 +2080,80 @@ def copy_static():
         print("copied", item)
 
 
+def sitemap_routes():
+    """(key, lang) pairs advertised in the sitemap: every route except the 404."""
+    return [(key, lang) for key in ROUTES if key != "notfound" for lang in LANGS]
+
+
 def render_sitemap():
+    # Home top; products + the commercial service pages high (0.9); rest 0.7.
+    high = {"products", "fractional_cto", "custom_dev"}
     urls = []
-    for key in ROUTES:
-        if key == "notfound":
-            continue  # the 404 is error-only — never advertised in the sitemap
-        for lang in LANGS:
-            loc = SITE + ROUTES[key][lang]
-            # Home top; products + the commercial service pages high (0.9); rest 0.7.
-            high = {"products", "fractional_cto", "custom_dev"}
-            prio = "1.0" if key == "home" else ("0.9" if key in high else "0.7")
-            alts = "".join(
-                f'\n    <xhtml:link rel="alternate" hreflang="{HTML_LANG[l]}" href="{SITE + ROUTES[key][l]}" />'
-                for l in LANGS)
-            alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE + ROUTES[key]["en"]}" />'
-            urls.append(
-                f'  <url>\n    <loc>{loc}</loc>{alts}\n    <changefreq>monthly</changefreq>'
-                f'\n    <priority>{prio}</priority>\n  </url>')
+    for key, lang in sitemap_routes():
+        loc = SITE + ROUTES[key][lang]
+        prio = "1.0" if key == "home" else ("0.9" if key in high else "0.7")
+        alts = "".join(
+            f'\n    <xhtml:link rel="alternate" hreflang="{HTML_LANG[l]}" href="{SITE + ROUTES[key][l]}" />'
+            for l in LANGS)
+        alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE + ROUTES[key]["en"]}" />'
+        urls.append(
+            f'  <url>\n    <loc>{loc}</loc>{alts}\n    <changefreq>monthly</changefreq>'
+            f'\n    <priority>{prio}</priority>\n  </url>')
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
             '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
             + "\n".join(urls) + "\n</urlset>\n")
+
+
+# ----------------------------------------------------------------------------
+# IndexNow (indexnow.org) — tells Bing, Yandex and the other participating
+# engines which pages to re-crawl, right after a deploy. No account: the key
+# file served at the site root proves ownership. The key is public by design.
+# ----------------------------------------------------------------------------
+INDEXNOW_KEY = "a905b4002a064c05bd117f6104fe197c"
+INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow"
+# Cloudflare's browser-integrity check rejects Python's default User-Agent with 403.
+DEPLOY_UA = "iskeru-deploy/1.0 (+https://iskeru.com)"
+
+
+def indexnow_payload():
+    """The submission body: every sitemap URL (the site is small, so send them all)."""
+    return {
+        "host": SITE.split("://", 1)[1],
+        "key": INDEXNOW_KEY,
+        "keyLocation": f"{SITE}/{INDEXNOW_KEY}.txt",
+        "urlList": [SITE + ROUTES[key][lang] for key, lang in sitemap_routes()],
+    }
+
+
+def indexnow_submit():
+    """POST the payload once (run by deploy.sh after the upload). Returns an exit code;
+    never raises, so a failed ping can't fail a deploy that already succeeded."""
+    payload = indexnow_payload()
+    # 1. The engines verify the key by fetching this file — check it's live first.
+    try:
+        check = urllib.request.Request(payload["keyLocation"], headers={"User-Agent": DEPLOY_UA})
+        with urllib.request.urlopen(check, timeout=15) as r:
+            served = r.read().decode("utf-8").strip()
+    except (urllib.error.URLError, TimeoutError, OSError) as e:
+        print(f"indexnow: key file not reachable at {payload['keyLocation']} ({e}) — skipped")
+        return 1
+    if served != INDEXNOW_KEY:
+        print(f"indexnow: {payload['keyLocation']} does not contain the key — skipped")
+        return 1
+    # 2. Submit. 200/202 = accepted; 403 = key not verified; 422 = URLs not on this host.
+    req = urllib.request.Request(
+        INDEXNOW_ENDPOINT, data=json.dumps(payload).encode("utf-8"), method="POST",
+        headers={"Content-Type": "application/json; charset=utf-8", "User-Agent": DEPLOY_UA})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            print(f"indexnow: submitted {len(payload['urlList'])} URLs (HTTP {r.status})")
+            return 0
+    except urllib.error.HTTPError as e:
+        print(f"indexnow: HTTP {e.code} {e.reason} — submission not accepted")
+    except (urllib.error.URLError, TimeoutError, OSError) as e:
+        print(f"indexnow: could not reach {INDEXNOW_ENDPOINT} ({e}) — skipped")
+    return 1
 
 
 # ----------------------------------------------------------------------------
@@ -2211,6 +2267,7 @@ def main():
     write(os.path.join(DIST, "404.html"), render_notfound())
     write(os.path.join(DIST, "sitemap.xml"), render_sitemap())
     write(os.path.join(DIST, "llms.txt"), render_llms_txt())
+    write(os.path.join(DIST, f"{INDEXNOW_KEY}.txt"), INDEXNOW_KEY)
     copy_static()
     copy_post_media()
     seo_selfcheck()
@@ -2218,4 +2275,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--indexnow"]:
+        sys.exit(indexnow_submit())  # ping only — deploy.sh runs this after uploading
     main()
