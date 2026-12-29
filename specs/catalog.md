@@ -25,6 +25,7 @@ and renames it). Before/after evidence lives under [`evidence/`](./evidence).
 | 008 | Posts: bilingual articles with Claude-translated counterparts | ✅ done | PR #12 → `main` (squash `410b71f`), demo GIF on `moacyrricardo/spec-008-demo-gif`. `/posts/` + `/pt/posts/`; author writes one language, Claude's translation is labelled; `BlogPosting` JSON-LD with `translationOfWork`. First post: fo-foca (cleaned benchmark report embedded, new "Meetings" products area). Not yet deployed. |
 | 009 | fo-foca: point at the project site and its test builds | ✅ done | Main CTA → moacyrricardo.github.io/fofoca (Download & install), GitHub kept as a secondary link (new optional `cta2` on product cards), note/features/post updated for the AppImage/.deb test builds. Branch `moacyrricardo/spec-009-fofoca-project-site`. |
 | 010 | Name disambiguation + "Press & talks" on /about/ | ✅ done | Full name in footer/privacy + "Moacyr Pereira" alias on /about/ and in `Person.alternateName`; generated `/llms.txt`; press cards with verbatim quotes: MIT TR, Pipeline Valor, *Da ideia ao bilhão* p. 30 and SECOMP 2020 linked and emitted as `subjectOf`. Branch `moacyrricardo/spec-010-name-disambiguation-press`. |
+| 011 | Home and about copy in the owner's own voice | ✅ done | pt-BR first, first person, facts only (LinkedIn + book): new home hero, "20 years", Experience intro + motto, timeline with the QuintoAndar role progression, pre-QuintoAndar work and education. Branch `moacyrricardo/spec-011-copy-in-own-voice`. |
 
 ## Notes
 
