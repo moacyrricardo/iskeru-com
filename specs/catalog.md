@@ -26,6 +26,7 @@ and renames it). Before/after evidence lives under [`evidence/`](./evidence).
 | 009 | fo-foca: point at the project site and its test builds | ✅ done | Main CTA → moacyrricardo.github.io/fofoca (Download & install), GitHub kept as a secondary link (new optional `cta2` on product cards), note/features/post updated for the AppImage/.deb test builds. Branch `moacyrricardo/spec-009-fofoca-project-site`. |
 | 010 | Name disambiguation + "Press & talks" on /about/ | ✅ done | Full name in footer/privacy + "Moacyr Pereira" alias on /about/ and in `Person.alternateName`; generated `/llms.txt`; press cards with verbatim quotes: MIT TR, Pipeline Valor, *Da ideia ao bilhão* p. 30 and SECOMP 2020 linked and emitted as `subjectOf`. Branch `moacyrricardo/spec-010-name-disambiguation-press`. |
 | 011 | Home and about copy in the owner's own voice | ✅ done | pt-BR first, first person, facts only (LinkedIn + book): new home hero, "20 years", Experience intro + motto, timeline with the QuintoAndar role progression, pre-QuintoAndar work and education. Branch `moacyrricardo/spec-011-copy-in-own-voice`. |
+| 012 | IndexNow: notify search engines after each deploy | ✅ done | Key file at the site root plus a best-effort `python3 build.py --indexnow` step in `deploy.sh` that submits every sitemap URL (Bing, Yandex, …). Named UA, because Cloudflare 403s Python's default. Branch `moacyrricardo/spec-012-indexnow`. |
 
 ## Notes
 

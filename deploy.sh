@@ -30,3 +30,7 @@ else
 fi
 
 echo "Deployed iskeru.com to $SSH_TARGET:$DEST"
+
+# 3. Ask IndexNow engines (Bing, Yandex, …) to re-crawl the site. Best effort:
+#    a failed ping prints a warning but never fails the deploy above.
+python3 build.py --indexnow || echo "IndexNow ping failed — the deploy itself succeeded."
