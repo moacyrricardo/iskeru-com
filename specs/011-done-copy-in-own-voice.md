@@ -24,8 +24,8 @@ first job, an internship at Dextra, was in Dec 2006.
    - The intro now says "20 years" and the meta description was updated to match.
    - "Experience" opens with an intro paragraph and the motto.
    - The timeline has four entries: Advisory (2024–now); QuintoAndar with the six-role
-     progression (new optional `steps` list); Before QuintoAndar (Dextra · AsGa · Veridis ·
-     CFlex); Education (Unicamp · COTUCA).
+     progression (new optional `steps` list); Before QuintoAndar (CFlex · Veridis · AsGa ·
+     Dextra, newest first); Education (Unicamp · COTUCA).
    - The architecture capability and "How I can help" intro are rewritten with concrete
      content.
 5. **Left out on purpose:** Lia TAX, the "Moa" nickname, the stealth co-founder and Strattum
@@ -34,7 +34,8 @@ first job, an internship at Dextra, was in Dec 2006.
 
 ## Implementation notes
 
-- Built as a sample, previewed locally by the owner, then shipped as is.
+- Built as a sample and previewed locally by the owner. The owner then rewrote the "Before
+  QuintoAndar" entry himself, describing what each job taught him, newest first.
 - `timeline_item()` now accepts per-language `org` and optional `steps`. The CSS fix
   (`.tl-body` flex + `p:not(.tl-role)`) keeps the description muted and the period aligned
   when steps follow it.
